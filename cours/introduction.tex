@@ -96,8 +96,15 @@
 \setbeamertemplate{footline}{
   {\hfill\vspace*{1pt}\href{http://creativecommons.org/licenses/by-sa/3.0/legalcode}{\ccbysa}\hspace{.1cm}
     \raisebox{-.1cm}{\href{https://github.com/stepan-a/growth}{\includegraphics[scale=.015]{../img/git.png}}}\enspace
-    \href{https://github.com/stepan-a/growth/blob/\HEAD/cours/introduction.tex}{\gitrevision}\enspace--\enspace\today\enspace
+    \href{https://github.com/stepan-a/growth/blob/\HEAD/cours/introduction.tex}{\gitrevision}\enspace--\enspace\today\enspace--\enspace\insertframenumber/\inserttotalframenumber\enspace
   }}
+
+\AtBeginSection[]{
+  \begin{frame}
+    \frametitle{Plan}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
 
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{blocks}[rounded][shadow=true]
@@ -125,13 +132,15 @@
 \title{Croissance\\\small{Introduction}}
 \author[S. Adjemian]{St\'ephane Adjemian}
 \institute{\texttt{stephane.adjemian@univ-lemans.fr}}
-\date{Septembre 2022}
+\date{Août 2026}
 
 \begin{frame}
   \titlepage{}
 \end{frame}
 
-\section{Introduction}
+%==============================================================================
+\section{La croissance dans le temps}
+%==============================================================================
 
 \begin{frame}
   \frametitle{Deux regards sur la croissance}
@@ -169,7 +178,7 @@
 
 \begin{frame}
   \frametitle{Séries temporelles}
-  \framesubtitle{Les États Unis d'Amérique du Nord, I}
+  \framesubtitle{États Unis : le PIB par tête en niveau (1800-2018)}
   \begin{center}
     \input{../tikz/us-real-gdp-per-capita-level.tex}
   \end{center}
@@ -178,7 +187,7 @@
 
 \begin{frame}
   \frametitle{Séries temporelles}
-  \framesubtitle{Les États Unis d'Amérique du Nord, I'}
+  \framesubtitle{États Unis : le même graphique en logarithme}
   \begin{center}
     \input{../tikz/us-real-gdp-per-capita.tex}
   \end{center}
@@ -187,7 +196,7 @@
 
 \begin{frame}
   \frametitle{Séries temporelles}
-  \framesubtitle{Les États Unis d'Amérique du Nord, II}
+  \framesubtitle{Rappels : taux et facteur de croissance}
 
   \begin{description}
 
@@ -240,7 +249,7 @@
 
 \begin{frame}
   \frametitle{Séries temporelles}
-  \framesubtitle{Les États Unis d'Amérique du Nord, III}
+  \framesubtitle{États Unis : ce que montre le graphique}
 
   \begin{itemize}
   \item Sur la période 1800-2018 le taux de croissance annuel moyen du PIB par tête est $\bar g \approx 1,42\%$.\newline
@@ -257,7 +266,7 @@
 
 \begin{frame}
   \frametitle{Séries temporelles}
-  \framesubtitle{Les États Unis d'Amérique du Nord (après la guerre de sécession), IV}
+  \framesubtitle{États Unis : la tendance depuis 1870 (après la guerre de sécession)}
 
   \begin{center}
     \input{../tikz/us-real-gdp-per-capita-with-regression.tex}
@@ -269,7 +278,7 @@
 
 \begin{frame}
   \frametitle{Séries temporelles}
-  \framesubtitle{France, I}
+  \framesubtitle{France : le PIB par tête en logarithme (1280-2018)}
 
   \begin{center}
     \input{../tikz/fra-1-real-gdp-per-capita.tex}
@@ -279,7 +288,7 @@
 
 \begin{frame}
   \frametitle{Séries temporelles}
-  \framesubtitle{France, I'}
+  \framesubtitle{France : la même série depuis 1820}
 
   \begin{center}
     \input{../tikz/fra-2-real-gdp-per-capita.tex}
@@ -290,7 +299,7 @@
 
 \begin{frame}
   \frametitle{Séries temporelles}
-  \framesubtitle{France, II}
+  \framesubtitle{France : ce que montre le graphique}
 
   \begin{itemize}
 
@@ -310,7 +319,7 @@
 
 \begin{frame}
   \frametitle{Séries temporelles}
-  \framesubtitle{Grande Bretagne}
+  \framesubtitle{Grande Bretagne : le PIB par tête en logarithme (1700-2018)}
 
   \begin{center}
     \input{../tikz/uk-real-gdp-per-capita.tex}
@@ -336,10 +345,13 @@
 \end{frame}
 
 
-\begin{frame}
-  \frametitle{Comparaisons internationales, I}
+%==============================================================================
+\section{La croissance dans la coupe des nations}
+%==============================================================================
 
-  \bigskip
+\begin{frame}
+  \frametitle{Comparaisons internationales}
+  \framesubtitle{Les extrêmes de la distribution}
 
   \begin{itemize}
 
@@ -359,7 +371,7 @@
     \item L'Irlande est le pays le plus riche en termes de PIB par tête (102622\$ base 2017).
     \item Le Venezuela est le pays le plus pauvre en termes de PIB par tête (251\$ base 2017).
     \item Le PIB par tête est 408$\times$ moindre au Venezuela~!
-    \item[$\Rightarrow$] Le Venezuela en 2019 est 2$\times$ moins riche que le Botswana en 1960~! \newline
+    \item[$\Rightarrow$] Le Venezuela en 2019 est 2$\times$ moins riche que le Botswana en 1960~!
     \end{itemize}
 
   \item Les différences sont très importantes et augmentent.\newline
@@ -372,9 +384,8 @@
 
 
 \begin{frame}
-  \frametitle{Comparaisons internationales, II}
-
-  \bigskip
+  \frametitle{Comparaisons internationales}
+  \framesubtitle{Croissance moyenne et dispersion}
 
   \begin{itemize}
 
@@ -403,9 +414,8 @@
 
 
 \begin{frame}
-  \frametitle{Comparaisons internationales, III}
-
-  \bigskip
+  \frametitle{Comparaisons internationales}
+  \framesubtitle{Désastres et miracles}
 
   \begin{itemize}
 
@@ -443,7 +453,7 @@
 
 
 \begin{frame}
-  \frametitle{Comparaisons internationales, III}
+  \frametitle{Comparaisons internationales}
   \framesubtitle{Dynamique de la distribution}
 
   \begin{center}
@@ -454,8 +464,8 @@
 
 
 \begin{frame}
-  \frametitle{Comparaisons internationales, IV}
-  \framesubtitle{Lumière sur une inégale répartition, I}
+  \frametitle{Comparaisons internationales}
+  \framesubtitle{Lumière sur une inégale répartition (le monde vu de nuit)}
 
   \begin{center}
     \includegraphics[scale=0.12]{../img/maps/lights-world.jpg}
@@ -465,8 +475,8 @@
 
 
 \begin{frame}
-  \frametitle{Comparaisons internationales, IV'}
-  \framesubtitle{Lumière sur une inégale répartition, II}
+  \frametitle{Comparaisons internationales}
+  \framesubtitle{Lumière sur une inégale répartition (l'Europe vue de nuit)}
 
   \begin{center}
     \includegraphics[scale=0.3]{../img/maps/lights-eu.jpg}
@@ -476,7 +486,7 @@
 
 
 \begin{frame}
-  \frametitle{Comparaisons internationales, IV''}
+  \frametitle{Comparaisons internationales}
   \framesubtitle{Concentration de la création de richesses}
 
   \begin{center}
@@ -487,7 +497,7 @@
 
 
 \begin{frame}
-  \frametitle{Comparaisons internationales, IV'''}
+  \frametitle{Comparaisons internationales}
   \framesubtitle{Inégalité de PIB par tête (2005)}
 
   \begin{center}
@@ -496,6 +506,10 @@
 
 \end{frame}
 
+
+%==============================================================================
+\section{Objectif du cours}
+%==============================================================================
 
 \begin{frame}
   \frametitle{Objectif du cours}
@@ -579,8 +593,13 @@
 \end{frame}
 
 
+%==============================================================================
+\section{Le formalisme en temps continu}
+%==============================================================================
+
 \begin{frame}
   \frametitle{Formalisme en temps continu}
+  \framesubtitle{Pourquoi le temps continu~?}
 
   \begin{itemize}
 
@@ -642,7 +661,7 @@
 
 \begin{frame}
   \frametitle{Formalisme en temps continu}
-  \framesubtitle{Facteur et taux de croissance, I}
+  \framesubtitle{Du taux au facteur de croissance (1/3)}
 
   \begin{itemize}
 
@@ -668,7 +687,7 @@
 
 \begin{frame}
   \frametitle{Formalisme en temps continu}
-  \framesubtitle{Facteur et taux de croissance, II}
+  \framesubtitle{Du taux au facteur de croissance (2/3)}
 
   \begin{itemize}
 
@@ -697,7 +716,7 @@
 
 \begin{frame}
   \frametitle{Formalisme en temps continu}
-  \framesubtitle{Facteur et taux de croissance, III}
+  \framesubtitle{Du taux au facteur de croissance (3/3)}
 
   \begin{itemize}
 
