@@ -5,8 +5,11 @@
     \addlegendentry{$1960$};
     \addplot[style={red,mark=none,smooth,thick}] table[x index=0, y index=1, col sep=space]{../data/rgdpc-density-2000.dat};
     \addlegendentry{$2000$};
-    \addplot[style={green,mark=none,smooth,thick}] table[x index=0, y index=1, col sep=space]{../data/rgdpc-density-2019.dat};
+    \addplot[style={green!50!black,mark=none,smooth,thick}] table[x index=0, y index=1, col sep=space]{../data/rgdpc-density-2019.dat};
     \addlegendentry{$2019$};
   \end{axis}
+
+  \node[anchor=north east, font=\tiny, text=black!60, yshift=-1mm]
+  at (current axis.outer south east) {Source~: Penn World Table 10.0.};
 
 \end{tikzpicture}

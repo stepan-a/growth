@@ -126,6 +126,10 @@
 {\bgroup \small\begin{block}{Exemple. #1}}
   {\end{block}\egroup}
 
+% Ligne de source sous une image importée (pendant des notes « Source : »
+% intégrées aux figures TikZ).
+\newcommand{\imgsource}[1]{{\par\vspace{.5ex}\tiny\color{black!60}\raggedleft #1\par}}
+
 
 \begin{document}
 
@@ -471,6 +475,15 @@
     \includegraphics[scale=0.12]{../img/maps/lights-world.jpg}
   \end{center}
 
+  \small Les zones éclairées dessinent la carte de l'activité
+  économique~: Amérique du Nord, Europe, Japon et façade maritime de la
+  Chine concentrent la lumière, l'Afrique subsaharienne en est presque
+  dépourvue.
+
+  \imgsource{Source~: NASA/GSFC, \emph{Earth's City Lights} (capteur
+    DMSP-OLS). Image de C.~Mayhew et R.~Simmon~; données de M.~Imhoff
+    (NASA/GSFC) et C.~Elvidge (NOAA/NGDC).}
+
 \end{frame}
 
 
@@ -481,6 +494,12 @@
   \begin{center}
     \includegraphics[scale=0.3]{../img/maps/lights-eu.jpg}
   \end{center}
+
+  \small Le maillage lumineux est dense et continu de l'Angleterre à
+  l'Italie du Nord, plus lâche vers l'est~; au sud de la Méditerranée il
+  ne subsiste que le littoral et la vallée du Nil.
+
+  \imgsource{Source~: NASA/GSFC (capteur DMSP-OLS).}
 
 \end{frame}
 
@@ -493,6 +512,14 @@
     \includegraphics[scale=0.5]{../img/maps/gdp-density.png}
   \end{center}
 
+  \small \textbf{Attention}~: la carte reporte le PIB par kilomètre
+  carré, et non par tête. Elle mesure la concentration \emph{spatiale}
+  de la production, qui mêle richesse et densité de population.
+
+  \imgsource{D'après J.~L.~Gallup, J.~D.~Sachs et A.~D.~Mellinger,
+    \emph{Geography and Economic Development}, CID Working Paper
+    n\textsuperscript{o}~1, Harvard, 1999 (PIB-PPA 1995).}
+
 \end{frame}
 
 
@@ -503,6 +530,14 @@
   \begin{center}
     \includegraphics[scale=0.2]{../img/maps/gdp-pc-2005.png}
   \end{center}
+
+  \small Ici le PIB \emph{par tête} (en parité de pouvoir d'achat), qui
+  neutralise la taille des pays~: le classement change, mais la coupure
+  entre le Nord et le Sud demeure.
+
+  \imgsource{Source~: Wikimedia Commons (Roke, AlexCovarrubias),
+    \href{https://creativecommons.org/licenses/by-sa/3.0/deed.fr}{CC
+      BY-SA 3.0}~; données FMI, \emph{World Economic Outlook} 2005.}
 
 \end{frame}
 
