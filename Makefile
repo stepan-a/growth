@@ -30,6 +30,7 @@ data: data/fra_logged_rgdp_per_capita2.dat \
 tikz: tikz/world-1960-2023.tex \
       tikz/oecd-1950-2023.tex \
       tikz/world-k-y-ratios-1960-2023.tex \
+      tikz/golden-rule-1960-2023.tex \
       tikz/fra-population-growth.tex
 
 pgf: pgf/mrw-transition.pgf
@@ -98,6 +99,10 @@ tikz/oecd-1950-2023.tex: data/pwt110.csv routines/chapitre-2/oecdgrowth.py | $(V
 tikz/world-k-y-ratios-1960-2023.tex: data/pwt110.csv routines/chapitre-1/world_k_over_y_ratios.py | $(VENV)
 	@echo "Construction du nuage des ratios K/Y dans le monde..."
 	@$(PY) routines/chapitre-1/world_k_over_y_ratios.py
+
+tikz/golden-rule-1960-2023.tex: data/pwt110.csv routines/chapitre-1/golden_rule.py | $(VENV)
+	@echo "Construction du nuage de la règle d'or..."
+	@$(PY) routines/chapitre-1/golden_rule.py
 
 pgf/mrw-transition.pgf: routines/chapitre-4/mrw-transition.py | $(VENV)
 	@echo "Construction de la transition du modèle de Mankiw, Romer et Weil..."
