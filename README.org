@@ -1,0 +1,24 @@
+[[https://git.ithaca.fr/stepan/growth/badges/master/pipeline.svg]]
+#+html:<div align="center">
+* Cours de Croissance Économique
+   (Le Mans, L2)
+#+html:</div>
+
+\\
+
+*** Diapositives du cours:
+ - *Introduction*. [[https://le-mans.adjemian.eu/croissance/cours/introduction.pdf][Les faits stylisés de la croissance]].
+ - *Chapitre I*. [[https://le-mans.adjemian.eu/croissance/cours/chapitre-1-solow.pdf][Le modèle de Solow]].
+ - *Chapitre II*. [[https://le-mans.adjemian.eu/croissance/cours/chapitre-2-convergence.pdf][Convergence]].
+ - *Chapitre III*. [[https://le-mans.adjemian.eu/croissance/cours/chapitre-3-education.pdf][Le modèle de Solow avec capital humain]].
+*** Travaux dirigés
+ - [[https://le-mans.adjemian.eu/croissance/td/1/td1.pdf][Fiche n°1]], [[https://le-mans.adjemian.eu/croissance/td/1/correction-td1.pdf][Éléments de correction]].
+ - [[https://le-mans.adjemian.eu/croissance/td/2/td2.pdf][Fiche n°2]], [[https://le-mans.adjemian.eu/croissance/td/2/correction-td2.pdf][Éléments de correction]].
+ - [[https://le-mans.adjemian.eu/croissance/td/3/td3.pdf][Fiche n°3]], [[https://le-mans.adjemian.eu/croissance/td/3/correction-td3.pdf][Éléments de correction]].
+*** Annales
+ - *2026*. Rattrapage, [[https://le-mans.adjemian.eu/croissance/exam/rattrapage-2026-0.pdf][premier sujet]] et [[https://le-mans.adjemian.eu/croissance/exam/correction-rattrapage-2026-0.pdf][éléments de correction]] ; [[https://le-mans.adjemian.eu/croissance/exam/rattrapage-2026.pdf][second sujet]] et [[https://le-mans.adjemian.eu/croissance/exam/correction-rattrapage-2026.pdf][éléments de correction]].
+ - *2023*. [[https://le-mans.adjemian.eu/croissance/exam/partiel-2023.pdf][Partiel]], [[https://le-mans.adjemian.eu/croissance/exam/correction-partiel-2023.pdf][Éléments de correction]].
+ - *2018*. [[https://le-mans.adjemian.eu/croissance/exam/partiel-2018.pdf][Partiel]], [[https://le-mans.adjemian.eu/croissance/exam/correction-partiel-2018.pdf][Éléments de correction]].
+ - *2017*. [[https://le-mans.adjemian.eu/croissance/exam/rattrapage-2017.pdf][Rattrapage]], [[https://le-mans.adjemian.eu/croissance/exam/correction-rattrapage-2017.pdf][Éléments de correction]].
+ - *2014*. [[https://le-mans.adjemian.eu/croissance/exam/partiel-2014.pdf][Partiel]], [[https://le-mans.adjemian.eu/croissance/exam/correction-partiel-2014.pdf][Éléments de correction]].
+ - *2013*. [[https://le-mans.adjemian.eu/croissance/exam/partiel-2013.pdf][Partiel]], [[https://le-mans.adjemian.eu/croissance/exam/correction-partiel-2013.pdf][éléments de correction]] ; [[https://le-mans.adjemian.eu/croissance/exam/ds1-2013.pdf][devoir surveillé]], [[https://le-mans.adjemian.eu/croissance/exam/correction-ds1-2013.pdf][éléments de correction]].

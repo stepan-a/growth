@@ -7,7 +7,15 @@ PY = .venv/bin/python3
 # symbolique vers l'interpréteur système, qu'on ne peut pas dater soi-même.
 VENV = .venv/.stamp
 
-.PHONY: all push venv data tikz pgf cours td-build ds-build \
+# Destination de publication : une cible SSH depuis un poste de travail, un
+# simple chemin depuis l'intégration continue, dont le runner tourne sur puck.
+WWW ?= puck:/puck/www/le-mans.adjemian.eu/croissance
+
+# Annales publiées, déduites des sources pour n'en oublier aucune — et pour
+# écarter ds/graphique-rattrapage-2017.pdf, qui est une figure, pas un sujet.
+DS_PDF = $(patsubst %.tex,%.pdf,$(wildcard ds/*.tex))
+
+.PHONY: all push publish venv data tikz pgf cours td-build ds-build \
         clean-all data-clean td-clean ds-clean cours-clean
 
 all: data tikz pgf td-build ds-build cours
@@ -122,25 +130,16 @@ data-clean:
 
 clean-all: td-clean ds-clean cours-clean data-clean
 
-push: all
-	rsync -vz --progress cours/introduction.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/cours/introduction.pdf
-	rsync -vz --progress cours/solow.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/cours/chapitre-1-solow.pdf
-	rsync -vz --progress cours/convergence.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/cours/chapitre-2-convergence.pdf
-	rsync -vz --progress cours/education.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/cours/chapitre-3-education.pdf
-	rsync -vz --progress ds/partiel-2013.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/exam/
-	rsync -vz --progress ds/partiel-2014.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/exam/
-	rsync -vz --progress ds/partiel-2018.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/exam/
-	rsync -vz --progress ds/partiel-2018.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/exam/
-	rsync -vz --progress ds/correction-partiel-2013.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/exam/
-	rsync -vz --progress ds/correction-partiel-2014.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/exam/
-	rsync -vz --progress ds/correction-partiel-2018.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/exam/
-	rsync -vz --progress ds/correction-rattrapage-2026-0.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/exam/
-	rsync -vz --progress ds/correction-rattrapage-2026.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/exam/
-	rsync -vz --progress ds/rattrapage-2026-0.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/exam/
-	rsync -vz --progress ds/rattrapage-2026.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/exam/
-	rsync -vz --progress td/1/td1.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/td/1/
-	rsync -vz --progress td/2/td2.pdf puck:/puck//www/le-mans.adjemian.eu/croissance/td/2/
-	rsync -vz --progress td/3/td3.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/td/3/
-	rsync -vz --progress td/1/correction-td1.pdf puck:/puck//www/le-mans.adjemian.eu/croissance/td/1/
-	rsync -vz --progress td/2/correction-td2.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/td/2/
-	rsync -vz --progress td/3/correction-td3.pdf puck:/puck/www/le-mans.adjemian.eu/croissance/td/3/
+push: all publish
+
+# Séparée de « push » afin que l'intégration continue puisse publier les PDF
+# rapportés par le job de construction sans les reconstruire.
+publish:
+	rsync -v cours/introduction.pdf $(WWW)/cours/introduction.pdf
+	rsync -v cours/solow.pdf $(WWW)/cours/chapitre-1-solow.pdf
+	rsync -v cours/convergence.pdf $(WWW)/cours/chapitre-2-convergence.pdf
+	rsync -v cours/education.pdf $(WWW)/cours/chapitre-3-education.pdf
+	rsync -v $(DS_PDF) $(WWW)/exam/
+	for n in 1 2 3; do \
+	  rsync -v td/$$n/td$$n.pdf td/$$n/correction-td$$n.pdf $(WWW)/td/$$n/; \
+	done

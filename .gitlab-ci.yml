@@ -1,0 +1,47 @@
+variables:
+  GIT_STRATEGY: clone
+  TERM: linux
+
+stages:
+  - build
+  - deploy
+
+default:
+  tags:
+    - stepan@puck
+
+build:
+  stage: build
+  # Seuls les classeurs Excel sont mis en cache. Une venv contient des chemins
+  # absolus et le répertoire de travail d'un runner shell dépend du créneau de
+  # concurrence : restaurée ailleurs, elle serait cassée sans que data/build.py
+  # s'en aperçoive. Réinstaller les dépendances coûte quelques dizaines de
+  # secondes ; retélécharger onze mégaoctets derrière la vérification
+  # anti-robot de DataverseNL est autrement plus fragile.
+  cache:
+    key:
+      files:
+        - data/build.py
+    paths:
+      - data/pwt110.xlsx
+      - data/mpd2023.xlsx
+  script:
+    - make all
+  artifacts:
+    expire_in: 1 month
+    paths:
+      - cours/*.pdf
+      - ds/*.pdf
+      - td/*/*.pdf
+
+deploy:
+  stage: deploy
+  # Les PDF viennent des artefacts du job précédent : « publish » ne dépend
+  # pas de « all » et ne reconstruit donc rien.
+  needs:
+    - build
+  cache: []
+  only:
+    - master@stepan/growth
+  script:
+    - make publish WWW=/puck/www/le-mans.adjemian.eu/croissance
