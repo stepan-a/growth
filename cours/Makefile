@@ -8,7 +8,7 @@ introduction.pdf: introduction.tex preamble.tex ../data/fra_logged_rgdp_per_capi
 solow.pdf: solow.tex preamble.tex ../data/fra_logged_population.dat ../data/fra_k_over_y_ratio.dat ../tikz/fra-logged-population.tex ../tikz/fra-population-growth.tex ../tikz/fra-k-over-y-ratio.tex ../tikz/world-k-y-ratios-1960-2023.tex ../tikz/golden-rule-1960-2023.tex
 	@rubber --src-specials --unsafe --pdf solow
 
-convergence.pdf: convergence.tex preamble.tex ../tikz/us-real-gdp-per-capita-with-regression.tex ../tikz/oecd-1950-2023.tex ../tikz/world-1960-2023-with-regression.tex
+convergence.pdf: convergence.tex preamble.tex ../tikz/us-real-gdp-per-capita-with-regression.tex ../tikz/oecd-1950-2023.tex ../tikz/world-1960-2023-with-regression.tex ../tikz/mrw-conditional-1960-2023.tex ../tikz/mrw-partial-1960-2023.tex
 	@rubber --src-specials --unsafe --pdf convergence
 
 education.pdf: education.tex preamble.tex ../pgf/mrw-transition.pgf

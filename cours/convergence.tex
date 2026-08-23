@@ -5,15 +5,16 @@
 \newcommand{\coursfile}{convergence}
 \input{preamble.tex}
 
-% Propre à ce chapitre : \dotuline.
+% Propres à ce chapitre : \dotuline et le tableau de la réplication de MRW.
 \usepackage[normalem]{ulem}
+\usepackage{booktabs}
 
 \begin{document}
 
 \title{Croissance\\\small{Convergence}}
 \author[S. Adjemian]{St\'ephane Adjemian}
 \institute{\texttt{stephane.adjemian@univ-lemans.fr}}
-\date{Septembre 2022}
+\date{Août 2026}
 
 \begin{frame}
   \titlepage{}
@@ -25,14 +26,17 @@
 \end{frame}
 
 
+%=============================================================================
 \section{Rattrapage}
+%=============================================================================
 
 \begin{frame}
-  \frametitle{Rattrapage, I}
+  \frametitle{Rattrapage}
+  \framesubtitle{Taux de croissance et distance à l'état stationnaire (a)}
 
   \begin{itemize}
 
-  \item Dans le chapitre II nous avons vu qu'il existe une relation décroissante
+  \item Dans le chapitre I nous avons vu qu'il existe une relation décroissante
     entre le taux de croissance du stock de capital par tête efficace d'une
     économie et son niveau.\newline
 
@@ -55,7 +59,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, II}
+  \frametitle{Rattrapage}
+  \framesubtitle{Taux de croissance et distance à l'état stationnaire (b)}
 
   \begin{itemize}
 
@@ -82,7 +87,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, III}
+  \frametitle{Rattrapage}
+  \framesubtitle{Taux de croissance et distance à l'état stationnaire (c)}
 
   \begin{itemize}
 
@@ -158,8 +164,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, IV}
-  \framesubtitle{Les États Unis d'Amérique du Nord (rattrapage de la tendance)}
+  \frametitle{Rattrapage}
+  \framesubtitle{Les États-Unis d'Amérique~: rattrapage de la tendance (d)}
 
   \begin{columns}
       \begin{column}{0.8\textwidth}
@@ -176,8 +182,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, V}
-  \framesubtitle{}
+  \frametitle{Rattrapage}
+  \framesubtitle{Deux économies structurellement identiques (e)}
 
   \begin{itemize}
 
@@ -204,8 +210,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, VI}
-  \framesubtitle{}
+  \frametitle{Rattrapage}
+  \framesubtitle{Deux économies structurellement identiques (f)}
 
   \begin{columns}
     \begin{column}{0.5\textwidth}
@@ -266,8 +272,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, VII}
-  \framesubtitle{Convergence des pays de l'OCDE (1950-2023)}
+  \frametitle{Rattrapage}
+  \framesubtitle{Convergence des pays de l'OCDE, 1950-2023 (g)}
   \begin{Center}
     \input{../tikz/oecd-1950-2023.tex}
   \end{Center}
@@ -276,8 +282,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, VII'}
-  \framesubtitle{Convergence des pays de l'OCDE (1950-2023)}
+  \frametitle{Rattrapage}
+  \framesubtitle{Convergence des pays de l'OCDE, 1950-2023 (h)}
 
   \begin{itemize}
 
@@ -299,8 +305,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, VIII}
-  \framesubtitle{Non convergence (1960-2023)}
+  \frametitle{Rattrapage}
+  \framesubtitle{Non convergence dans un large échantillon, 1960-2023 (i)}
 
   \begin{Center}
     \input{../tikz/world-1960-2023-with-regression.tex}
@@ -332,21 +338,21 @@
     linéaire du logarithme de la condition initiale du PIB par tête (on se doute
     que ce n'est pas le cas).
 
-  \item On reconnaît qu'il n'est pas possible de d'expliquer le taux de
+  \item On reconnaît qu'il n'est pas possible d'expliquer le taux de
     croissance seulement à partir de la condition initiale dans un modèle
     linéaire, en adoptant le modèle suivant~:
     \[
       g_{y,i} = \alpha + \beta \log y_i(0) + \varepsilon_i
     \]
     où le résidu $\varepsilon$ représente la croissance que nous ne pouvons
-    expliquer avec la condition initiale. Ce résidu peut être contenir des
-    erreurs de mesures ou des variables omises. Nous ne savons pas vraiment, à
+    expliquer avec la condition initiale. Ce résidu peut contenir des
+    erreurs de mesure ou des variables omises. Nous ne savons pas vraiment, à
     ce stade (voir plus loin) de quoi il s'agit. On supposera qu'il s'agit d'une
     variable aléatoire de moyenne nulle (changer la moyenne revient à changer la
     valeur de la constante $\alpha$, il y a un problème d'identification).\newline
 
   \item Chercher la droite qui représente le mieux possible le nuage de points
-    revient à chercher les valeurs de $\alpha$ et $\beta$ qui minimise la part
+    revient à chercher les valeurs de $\alpha$ et $\beta$ qui minimisent la part
     inexpliquée de la croissance (les $\varepsilon$).\newline
 
   \item Comme les $\varepsilon$ peuvent être négatifs ou positifs, on va
@@ -354,10 +360,10 @@
 
   \item L'estimateur des MCO (Moindres Carrés Ordinaires) est défini par le problème suivant~:
     \[
-      \left(\hat\alpha,\hat\beta\right) = \arg\max_{\alpha,\beta}\sum_{i=1}^N\varepsilon_i^2
+      \left(\hat\alpha,\hat\beta\right) = \arg\min_{\alpha,\beta}\sum_{i=1}^N\varepsilon_i^2
     \]
     \[
-      \Leftrightarrow \left(\hat\alpha,\hat\beta\right) = \arg\max_{\alpha,\beta}\sum_{i=1}^N\left(g_{y,i} - \alpha - \beta \log y_i(0) \right)^2
+      \Leftrightarrow \left(\hat\alpha,\hat\beta\right) = \arg\min_{\alpha,\beta}\sum_{i=1}^N\left(g_{y,i} - \alpha - \beta \log y_i(0) \right)^2
     \]
 
     \pgfmathsetseed{1138} % set the random seed
@@ -462,9 +468,9 @@
     \item[$\Rightarrow$] Si la Nature nous donne un autre échantillon en tirant
       d'autres réalisations des $\epsilon_i$, on obtiendra d'autres valeurs pour
       les estimateurs. Il n'y a aucune chance pour que $\hat\beta$ soit égal à
-      la vraie valeur $\beta_0$...\newline
+      la vraie valeur $\beta_0$\ldots\newline
 
-    \item Supposons que la Nature nous fournissent plusieurs échantillons (en
+    \item Supposons que la Nature nous fournisse plusieurs échantillons (en
       tirant des réalisations différentes des $\epsilon_i$), quelle sera la
       valeur moyenne de l'estimateur $\hat\beta$~?\newline
 
@@ -504,7 +510,7 @@
 
     \item Nous savons que $\hat\beta \neq \beta_0$ car l'estimateur est une
       variable aléatoire. À l'issue de l'estimation par les MCO nous ne sommes
-      donc pas certain de la valeur de $\beta$. L'incertitude liée à
+      donc pas certains de la valeur de $\beta$. L'incertitude liée à
       l'estimation est caractérisée par la variance de l'estimateur,
       $\mathbb V [\hat\beta]$. Si cette variance est grande cela veut dire que
       $\hat\beta$ peut être éloigné de $\beta_0$, la probabilité que $\hat\beta$
@@ -515,9 +521,9 @@
 
     \item Dans notre cas, la régression du taux de croissance sur la condition
       initiale en log, la mesure de cette incertitude est cruciale. En effet, si
-      nous trouvons une pente négative $\hat\beta<0$, sommes nous certain que la
-      pente soit significativement différente de zéro~? C'est-à-dire, sommes
-      nous certain qu'il y a bien une relation décroissante entre taux de
+      nous trouvons une pente négative $\hat\beta<0$, sommes-nous certains que la
+      pente soit significativement différente de zéro~? C'est-à-dire, sommes-nous
+      certains qu'il y a bien une relation décroissante entre taux de
       croissance et condition initiale (ou que le rendement marginal du capital
       soit bien décroissant)~?
 
@@ -526,12 +532,12 @@
       $\widehat{\mathbb V [\hat\beta]} = 0,0266$.\newline
 
     \item Dans un cours de statistique ou d'économétrie vous verrez qu'il existe
-      un test pour tester la significativité d'un paramètre basé sur la
-      statistique de Student définie comme le rapport de l'estimateur et de la
-      racine carrée de sa variance). Si cette statistique est inférieure à 1,96
-      en valeur absolue alors on ne peut rejeter l'hypothèse que le paramètre
-      estimé est différent de zéro (avec un certain seuil d'erreur). On dit
-      alors que le paramètre n'est pas significativement de zéro. Dans le cas de
+      un test de significativité d'un paramètre, fondé sur la statistique de
+      Student, définie comme le rapport de l'estimateur et de la racine carrée
+      de sa variance. Si cette statistique est inférieure à 1,96 en valeur
+      absolue, alors on ne peut pas rejeter l'hypothèse que le paramètre est
+      \textbf{nul} (avec un certain seuil d'erreur). On dit alors que le
+      paramètre n'est pas significativement différent de zéro. Dans le cas de
       notre grand échantillon, cette statistique est égale à -1,3575, la pente
       n'est pas significativement différente de zéro. Il n'y a pas de relation
       significative entre le taux de croissance du PIB par tête et le logarithme
@@ -539,8 +545,8 @@
       on peut montrer que cette relation (décroissante) est significative.\newline
 
     \item[\textbf{Remarque 3}] Ces estimations sont, pour un économiste, insatisfaisantes
-      car on ne comprend pas vraiement ce que nous estimons~: comment devons
-      nous interprêter les paramètres estimés ? Que représente $\epsilon$~? Nous
+      car on ne comprend pas vraiment ce que nous estimons~: comment devons-nous
+      interpréter les paramètres estimés~? Que représente $\epsilon$~? Nous
       reviendrons là dessus plus loin en montrant comment les paramètres du
       modèle estimé sont liés aux paramètres du modèle de Solow.
 
@@ -550,8 +556,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, VIII'}
-  \framesubtitle{Non convergence (1960-2023)}
+  \frametitle{Rattrapage}
+  \framesubtitle{Non convergence dans un large échantillon, 1960-2023 (j)}
 
   \begin{itemize}
 
@@ -575,18 +581,18 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, IX}
-  \framesubtitle{}
+  \frametitle{Rattrapage}
+  \framesubtitle{Hétérogénéité structurelle (k)}
 
   \begin{itemize}
 
-  \item Sur la base de ce résultât, certains économistes (par exemple Romer en
+  \item Sur la base de ce résultat, certains économistes (par exemple Romer en
     1986) rejettent l'hypothèse de rendement marginal décroissant du capital (et
     donc le modèle de Solow).\newline
 
   \item Mais on peut expliquer ce résultat, sans pour autant
-    abandonner cette hypothèse...En revenant sur l'hypothèse d'homogénéité structurelle~: Toutes
-    les économies ne sont pas identiques par rapport à $n$, $s$, ... Les états
+    abandonner cette hypothèse\ldots{} En revenant sur l'hypothèse d'homogénéité structurelle~: Toutes
+    les économies ne sont pas identiques par rapport à $n$, $s$, \ldots{} Les états
     stationnaires sont différents, les cibles des économies sont différentes.\newline
 
   \item Si l'état stationnaire est spécifique à chaque économie, le modèle de
@@ -602,8 +608,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, IX'}
-  \framesubtitle{}
+  \frametitle{Rattrapage}
+  \framesubtitle{Hétérogénéité structurelle (l)}
 
   \begin{center}
         \begin{tikzpicture}[scale=1.4]
@@ -661,8 +667,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, IX''}
-  \framesubtitle{}
+  \frametitle{Rattrapage}
+  \framesubtitle{Hétérogénéité structurelle (m)}
 
   \begin{itemize}
 
@@ -677,7 +683,7 @@
   \item Ne pas trouver une relation décroissante entre $g_y$ et $y$ ne doit pas
     nous conduire à rejeter le modèle de Solow.\newline
 
-  \item Si nous pouvions contrôler des différences sur $n$, $s$, ... et
+  \item Si nous pouvions contrôler des différences sur $n$, $s$, \ldots{} et
     construire des données de taux de croissance purgées de ces différences,
     nous devrions obtenir une relation décroissante.\newline
 
@@ -690,8 +696,8 @@
 
 
 \begin{frame}
-  \frametitle{Rattrapage, X}
-  \framesubtitle{Les prédictions du modèle de Solow}
+  \frametitle{Rattrapage}
+  \framesubtitle{Les prédictions du modèle de Solow (n)}
 
   \begin{definition}[Convergence absolue]
     Si les économies sont structurellement homogènes, le taux de croissance
@@ -716,7 +722,9 @@
 
 
 
+%=============================================================================
 \section{Vitesse de convergence}
+%=============================================================================
 
 
 \begin{frame}
@@ -733,7 +741,7 @@
 
   \item Combien de temps faut-il attendre pour réduire de moitié la distance à l'état stationnaire~?\newline
 
-  \item Quantifier plus précisement la transition permet~:
+  \item Quantifier plus précisément la transition permet~:
     \begin{enumerate}
     \item de tester le modèle de Solow (en comparant la vitesse de convergence théorique avec celle que nous pouvons déduire des données).
     \item de se faire une idée plus précise sur l'importance des arbitrages intertemporels.
@@ -759,8 +767,8 @@
     caractérisant la dynamique du stock de capital (ou de la
     production).\newline
 
-  \item Cela n'est pas généralement pas possible de façon analytique car cette
-    équation est nonlinéaire\footnote[frame]{Si la fonction de production est
+  \item Cela n'est généralement pas possible de façon analytique car cette
+    équation est non linéaire\footnote[frame]{Si la fonction de production est
       Cobb-Douglas on peut, à l'aide d'un changement de variable, obtenir une solution analytique (voir
       \href{https://stephane-adjemian.fr/posts/simulation-du-modele-de-solow/}{\dotuline{ici}}).
       Ici, nous ferons comme si cela n'était pas possible.}.\newline
@@ -795,7 +803,7 @@
 
   \item On remplace la fonction non linéaire $\varphi(\hat k)$ par sa tangente en $\hat k^\star$.\newline
 
-  \item Nous pourrions, en principe, approximer le modèle ailleurs qu'en $\hat k^{\star}$... Mais ce serait un très mauvais choix.
+  \item Nous pourrions, en principe, approximer le modèle ailleurs qu'en $\hat k^{\star}$\ldots{} Mais ce serait un très mauvais choix.
 
   \end{itemize}
 
@@ -839,7 +847,7 @@
 
   \item À l'aide d'une approximation, on peut aussi réécrire la déviation à l'état stationnaire avec un $\log$.\newline
 
-  \item Nous savons que $\log 1+x \approx x$ si $x$ est proche de zéro.\newline
+  \item Nous savons que $\log(1+x) \approx x$ si $x$ est proche de zéro.\newline
 
   \item Posons $x = \frac{\hat k - \hat k^{\star}}{\hat k^{\star}} = \frac{\hat k }{\hat k^{\star}}-1$, qui doit être proche de 0 si l'économie est proche de l'état stationnaire.\newline
 
@@ -929,10 +937,10 @@
   \begin{list}{$\bullet$}{}
 
   \item Le paramètre $\alpha$ représente l'élasticité de la production par
-    rapport au stock de caiptal physique. Sous l'hypothèse de concurrence
-    parfaite, comme nous l'avons vu dans le chapitre II, ce paramètre représente
+    rapport au stock de capital physique. Sous l'hypothèse de concurrence
+    parfaite, comme nous l'avons vu dans le chapitre I, ce paramètre représente
     aussi la part du revenu du capital dans le revenu total. Il s'agit du
-    complémentaire de la part du revenu dut travail dans le revenu total. À
+    complémentaire de la part du revenu du travail dans le revenu total. À
     l'époque de la construction de ces modèles, les économistes s'accordaient
     majoritairement pour penser que ces parts sont relativement constantes dans
     le temps mais variables d'une économie à l'autre. Ces observations
@@ -941,15 +949,15 @@
     nombreuses observations et études tendent à remettre en question la
     constance de ces parts (voir par exemple ce rapport de
     l'\href{https://www.oecd.org/g20/topics/employment-and-social-policy/The-Labour-Share-in-G20-Economies.pdf}{\dotuline{OCDE}}).
-    La part du revenu du traval peut se déduire de la comptabilité nationale,
+    La part du revenu du travail peut se déduire de la comptabilité nationale,
     les économistes s'accordent en général sur une part autour de
-    $\nicefrac{2}{1}$ et donc une part du capital autour de $\nicefrac{1}{3}$.\newline
+    $\nicefrac{2}{3}$ et donc une part du capital autour de $\nicefrac{1}{3}$.\newline
 
-  \item Pour le taux de croissance de la population, même s'il y beaucoup
+  \item Pour le taux de croissance de la population, même s'il y a beaucoup
     d'hétérogénéité, les observations tournent autour de 2\% par année. On fixe
     donc $n=0.02$. Pour le taux de dépréciation, les observations sont moins
     directes (dans les versions récentes de la base PWT on dispose d'estimations
-    pour ce taux, la variable notée \textrm{delta}), les économistes de la
+    pour ce taux, la variable notée \texttt{delta}), les économistes de la
     croissance considèrent généralement $\delta=0.02$ (voir par exemple Mankiw,
     Romer et Weil (QJE, 1992)). Dans les versions récentes de la base de données
     PWT, les estimations reportées pour le taux de dépréciation sont
@@ -975,7 +983,7 @@
   \item On va voir plus loin qu'il est possible d'exploiter la dimension en
     coupe pour obtenir une mesure de la vitesse de convergence. On verra qu'il y
     a encore une incohérence entre la théorie et les données (où la vitesse
-    d'ajustement mesurée vers l'état stationnaire est plus faible que ce qu
+    d'ajustement mesurée vers l'état stationnaire est plus faible que ce que
     suggère la théorie), mais que la différence ne va pas dans le même sens.
     Encore une fois, les dimensions temporelles et en coupe ne sont pas forcément
     interchangeables.
@@ -984,7 +992,9 @@
 
 \end{notes}
 
+%=============================================================================
 \section{Estimer et tester le modèle de Solow}
+%=============================================================================
 
 \begin{frame}
   \frametitle{Estimation du modèle de Solow}
@@ -996,7 +1006,7 @@
 
   \item Nous pourrons alors tester le modèle de Solow. Les prédictions quantitatives du modèle de Solow sont elles en ligne avec ce que nous pouvons voir dans les données~?\newline
 
-  \item Pour cela on va ramener le modèle de Solow dans le plan $(\log y(0), g_y)$, comme dans le graphiques présentés plus haut.\newline
+  \item Pour cela on va ramener le modèle de Solow dans le plan $(\log y(0), g_y)$, comme dans les graphiques présentés plus haut.\newline
 
   \item Pour ce faire il nous faut~:\newline
     \begin{enumerate}
@@ -1015,7 +1025,7 @@
 
   \begin{itemize}
 
-  \item Pour ramener le modèle dans le plan $(\log \hat y(0), g_{\hat y})$ nos pourrions partir de l'équation différentielle pour $g_{\hat y}$ et utiliser les mêmes approximations que pour $g_{\hat k}$... \newline
+  \item Pour ramener le modèle dans le plan $(\log \hat y(0), g_{\hat y})$ nous pourrions partir de l'équation différentielle pour $g_{\hat y}$ et utiliser les mêmes approximations que pour $g_{\hat k}$\ldots\newline
 
   \item Plus simplement, en notant que par définition de la fonction de production nous avons $\log\hat y = \alpha\log\hat k$ (idem à l'état stationnaire), on en déduit que $\log \nicefrac{\hat y}{\hat y^{\star}} = \alpha \log \nicefrac{\hat k}{\hat k^{\star}}$ et $\frac{\mathrm d}{\mathrm dt}\log\nicefrac{\hat y}{\hat y^{\star}} = \frac{\mathrm d}{\mathrm dt}\log\nicefrac{\hat k}{\hat k^{\star}}$.\newline
 
@@ -1073,13 +1083,13 @@
     \]
     dépend négativement de la condition initiale (car $e^{-\beta t}<1$ pour tout $t\in\mathbb R_+$ dès lors que $\beta>0$ c'est-à-dire $\alpha<1$). Le taux de croissance moyen est d'autant plus faible que le niveau initial de la production par tête efficace est élevé.\newline
 
-  \item Nous n'observons la production par tête efficace, mais seulement la production par tête... Il nous reste à déduire la prédiction du modèle de Solow pour la production par tête. Il suffit pour cela de noter que l'on peut réécrire $\hat y(t) = \nicefrac{Y((t)}{A(t)L(t)}$ comme $\hat y(t)=\nicefrac{y(t)}{A(t)}$. On a alors~:
+  \item Nous n'observons pas la production par tête efficace, mais seulement la production par tête\ldots{} Il nous reste à déduire la prédiction du modèle de Solow pour la production par tête. Il suffit pour cela de noter que l'on peut réécrire $\hat y(t) = \nicefrac{Y(t)}{A(t)L(t)}$ comme $\hat y(t)=\nicefrac{y(t)}{A(t)}$. On a alors~:
     \[
       \begin{split}
         \bar g_{\hat y}(0,t) &= \frac{\log\frac{y(t)}{A(t)}-\log\frac{y(0)}{A(0)}}{t}\\
                              &= \frac{\log y(t)-\log y(0) - \left(\log A(t)-\log A(0)\right)}{t}\\
                              &= \frac{\log y(t)-\log y(0)}{t} - \frac{\log A(t)-\log A(0)}{t}\\
-                             &= \bar g_{\hat y}(0,t) - x\\
+                             &= \bar g_{y}(0,t) - x\\
       \end{split}
     \]
     car $A(t)=A(0)e^{xt}$, l'efficacité du travail croît au taux constant $x$.
@@ -1103,7 +1113,7 @@
 
   \item On a bien une relation décroissante entre le taux de croissance moyen de la production par tête et sa condition initiale (en logarithme).\newline
 
-  \item \textbf{Problème:} Nous n'observons pas plus $A(0)$ que $\hat y(0)$...
+  \item \textbf{Problème~:} Nous n'observons pas plus $A(0)$ que $\hat y(0)$\ldots
 
   \end{itemize}
 
@@ -1136,8 +1146,8 @@
   \frametitle{Estimation du modèle de Solow}
   \framesubtitle{Un modèle pour tester la convergence absolue (2)}
 
-  \begin{assumption}
-    L'efficacité du travail initiale peut s'écrire comme $\log A_i = a + \varepsilon_i$ où $\varepsilon_i$ est une variable aléatoire i.i.d. telle que~:
+  \begin{assumption}[Efficacité initiale du travail]
+    L'efficacité initiale du travail peut s'écrire comme $\log A_i(0) = a + \varepsilon_i$ où $\varepsilon_i$ est une variable aléatoire i.i.d. telle que~:
     \[
       \mathbb E [\varepsilon_i] = 0 \quad \forall i\in\{1,\ldots,N\},
     \]
@@ -1169,8 +1179,8 @@
   \begin{list}{$\bullet$}{}
 
   \item Sous l'hypothèse 1, on décompose le niveau initial de l'efficacité du
-    travail en une partie commune, la constance $a$ qui ne varie pas d'une
-    économie à l'autre, et une partie idiosyncrasique, $\varepsilon_i$ est
+    travail en une partie commune, la constante $a$ qui ne varie pas d'une
+    économie à l'autre, et une partie idiosyncrasique, $\varepsilon_i$,
     spécifique à chaque économie. Dans certaines économies le niveau de
     l'efficacité du travail est inférieur au niveau moyen, dans d'autres il est
     supérieur. Nous n'avons rien à dire sur l'origine de l'hétérogénéité.\newline
@@ -1179,7 +1189,7 @@
     cela veut dire que la probabilité de s'éloigner du niveau moyen de
     l'efficacité initiale du travail (au dessus ou au dessous) est la même pour
     toutes les économies. Cette hypothèse est nécessaire pour que les
-    estimations que nous allons proposer par la suite soient efficaces (au sens ou
+    estimations que nous allons proposer par la suite soient efficaces (au sens où
     la variance des estimateurs est minimale).\newline
 
   \item La nullité de la covariance entre les conditions initiales de la
@@ -1188,13 +1198,13 @@
     l'élasticité du taux de croissance par rapport à la condition initiale).
     Cette hypothèse nous permettra aussi de calculer la part de l'hétérogénéité
     des taux de croissance que nous pouvons attribuer à l'hétérogénéité de la
-    production par tête initiale (c'est-à-dire mesure le pouvoir explicatif du
+    production par tête initiale (c'est-à-dire de mesurer le pouvoir explicatif du
     modèle de Solow). Cela veut dire qu'en moyenne il n'y a pas de rapport entre
     la condition initiale du PIB par tête et la condition initiale de
     l'efficacité du travail. C'est une hypothèse que l'on peut critiquer comme
     peu vraisemblable.\newline
 
-  \item En substituant $\log A_i = a + \varepsilon_i$ dans l'équation du taux de
+  \item En substituant $\log A_i(0) = a + \varepsilon_i$ dans l'équation du taux de
     croissance de la production par tête, il vient~:
     \[
       \bar g_{y,i}(0,t) = x + \frac{1-e^{-\beta t}}{t}\log \hat y^{\star} - \frac{1-e^{-\beta t}}{t}\log y_i(0) + \frac{1-e^{-\beta t}}{t}\left(a + \varepsilon_i\right)
@@ -1292,7 +1302,7 @@
   \item Pour les pays de l'OCDE, la vitesse de convergence estimée, $\hat\beta$,
     déduite de $\hat a_1$, est de 1,67\%. C'est bien moins que ce que suggère la
     théorie. Avec cette estimation, il faudrait 41 ans et 6 mois pour réduire de
-    moitiée la distance à l'état stationnaire.\newline
+    moitié la distance à l'état stationnaire.\newline
 
   \item Dans le cas des pays de l'OCDE, le modèle de Solow, sous l'hypothèse
     d'homogénéité structurelle, parvient à expliquer 46\% de l'hétérogénéité
@@ -1347,12 +1357,34 @@
 
   \item On retient de l'estimation de Mankiw, Romer et Weil, que le modèle de
     Solow (en supposant que les économies sont structurellement homogènes)
-    explique la moitié de l'hétérogénéité des taux de croissance parmis pour les
+    explique la moitié de l'hétérogénéité des taux de croissance pour les
     pays de l'OCDE, mais que le pouvoir explicatif du modèle est nul pour les
     échantillons plus grands.
   \end{list}
 
 \end{notes}
+
+
+\begin{frame}
+  \frametitle{Estimation du modèle de Solow}
+  \framesubtitle{La convergence absolue sur données récentes}
+
+  \bigskip
+
+  \begin{itemize}
+
+  \item Le nuage des pays de l'OCDE présenté au début du chapitre porte sur 24 pays observés de 1950 à 2023. Sa droite de régression est celle que nous savons maintenant interpréter~: $\hat a_1 = -0{,}90$, avec une statistique de Student de $-5{,}1$ et $R^2 = 0{,}52$.\newline
+
+  \item La vitesse de convergence qu'on en déduit, $\hat\beta = -\frac{1}{t}\log\left(1+t\hat a_1\right)$, vaut $1{,}47\,\%$ par an, soit une demi-vie de \textbf{47 ans}.\newline
+
+    \medskip
+
+  \item[$\Rightarrow$] Mankiw, Romer et Weil trouvaient $1{,}67\,\%$, 41 ans et demi, et $R^2=0{,}46$ sur 1960-1985. Trente-huit ans de données supplémentaires ne changent pas le diagnostic~: la convergence observée dans l'OCDE est \textbf{deux à trois fois plus lente} que ce que prédit la théorie.
+
+  \end{itemize}
+
+\end{frame}
+
 
 
 \begin{frame}
@@ -1467,13 +1499,13 @@
 
   \begin{itemize}
 
-  \item On obtient les signes attendus (conforment au modèle de Solow).\newline
+  \item On obtient les signes attendus (conformes au modèle de Solow).\newline
 
   \item On obtient $\hat a_1<0$ pour les trois échantillons $\Rightarrow$ Convergence conditionnelle.\newline
 
-  \item L'élasticité du taux de croissance par rapport taux d'épargne est bien positive.\newline
+  \item L'élasticité du taux de croissance par rapport au taux d'épargne est bien positive.\newline
 
-  \item L'élasticité du taux de croissance par rapport taux de dépréciation du capital par tête efficace est bien négative.\newline
+  \item L'élasticité du taux de croissance par rapport au taux de dépréciation du capital par tête efficace est bien négative.\newline
 
   \item Le pouvoir explicatif du modèle de Solow ($R^ 2$) est beaucoup plus important.
 
@@ -1484,13 +1516,110 @@
 
 \begin{frame}
   \frametitle{Estimation du modèle de Solow}
-  \framesubtitle{Test de la convergence conditionnelle par Mankiw, Romer et Weil (3)}
+  \framesubtitle{La convergence conditionnelle sur données récentes (1)}
 
   \begin{itemize}
 
-  \item[\manerrarrow] \textbf{Mais} la vitesse de convergence déduite ($\hat \beta = 0,6\% - 1\% - 1,7\%$) est trop faible par rapport à ce que suggère la théorie.\newline
+  \item Mankiw, Romer et Weil estiment sur 1960-1985. Refaisons exactement la même régression sur le millésime courant des Penn World Tables, 1960-2023, soit trente-huit ans de données supplémentaires et 111 pays~:
+  \end{itemize}
 
-  \item[\manerrarrow] \textbf{Mais} la contrainte $a_2+a_3=0$ est rejetée par les données.\newline
+  \begin{center}
+    \small
+    \input{../tikz/mrw-conditional-1960-2023.tex}
+  \end{center}
+
+  \begin{itemize}
+  \item $R^2 = 0{,}35$~; les trois signes attendus sont là, et $\hat a_1$ est très significativement négatif.
+  \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Estimation du modèle de Solow}
+  \framesubtitle{La convergence conditionnelle sur données récentes (2)}
+
+  \bigskip
+
+  \begin{itemize}
+
+  \item Les quatre conclusions de Mankiw, Romer et Weil tiennent~:\newline
+
+    \begin{itemize}
+    \item[--] les signes sont conformes au modèle de Solow ($\hat a_1<0$, $\hat a_2>0$, $\hat a_3<0$)~;\newline
+    \item[--] la convergence est bien conditionnelle, sur un échantillon où la convergence absolue est absente~;\newline
+    \item[--] la vitesse déduite, $\hat\beta = 1{,}5\,\%$ par an (demi-vie de 46 ans), reste très inférieure aux $4\,\%$ de la théorie~;\newline
+    \item[--] la contrainte $a_2+a_3=0$ est rejetée ($t=-3{,}9$).\newline
+    \end{itemize}
+
+    \medskip
+
+  \item[\dbend] Le diagnostic ne tient donc pas à la période retenue par Mankiw, Romer et Weil~: c'est bien le modèle qu'il faut amender.
+
+  \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Estimation du modèle de Solow}
+  \framesubtitle{La convergence conditionnelle sur données récentes (3)}
+
+  \begin{center}
+    \input{../tikz/mrw-partial-1960-2023.tex}
+  \end{center}
+
+\end{frame}
+
+
+\begin{notes}
+
+  \begin{list}{$\bullet$}{}
+
+  \item Les estimations des transparents précédents sont produites par
+    \texttt{routines/chapitre-2/mrw\_replication.py}, à partir de
+    \texttt{data/pwt110.csv}. L'échantillon est équilibré~: seuls les 111 pays
+    renseignés sur toute la période 1960-2023 pour le PIB, la population et la
+    part de l'investissement sont retenus.\newline
+
+  \item Comme Mankiw, Romer et Weil, on impose $x+\delta = 0,05$, faute de
+    pouvoir identifier séparément le progrès technique et la dépréciation, et
+    on approxime le taux d'épargne $s_i$ par la moyenne sur la période de la
+    part de l'investissement dans le PIB (variable \texttt{csh\_i}). La
+    variance des estimateurs est calculée avec la convention adoptée plus haut
+    dans ce chapitre, c'est-à-dire sans correction des degrés de liberté.\newline
+
+  \item La dernière figure est un \emph{nuage de régression partielle}. On
+    régresse séparément le taux de croissance et le logarithme de la condition
+    initiale sur les deux variables de contrôle ($\log s_i$ et
+    $\log(n_i+x+\delta)$), puis on porte les résidus de la première contre les
+    résidus de la seconde. C'est précisément l'expérience annoncée plus haut~:
+    construire des taux de croissance purgés de l'hétérogénéité structurelle.
+    Un résultat classique, le théorème de Frisch-Waugh, garantit que la pente
+    de ce nuage est exactement le coefficient $\hat a_1$ de la régression
+    multiple, et sa statistique de Student exactement celle de $\hat a_1$~: la
+    figure ne dit rien de plus que le tableau, mais elle le montre.\newline
+
+  \item Comparez cette figure avec le nuage brut de la section « Rattrapage »,
+    où aucune relation ne se dégageait~: ce sont les mêmes économies, une fois
+    contrôlées les différences de taux d'épargne et de croissance
+    démographique.
+
+  \end{list}
+
+\end{notes}
+
+
+
+\begin{frame}
+  \frametitle{Estimation du modèle de Solow}
+  \framesubtitle{Le verdict}
+
+  \begin{itemize}
+
+  \item[\manerrarrow] \textbf{Mais} la vitesse de convergence déduite est trop faible par rapport à ce que suggère la théorie~: $\hat\beta$ entre $0,6\,\%$ et $1,7\,\%$ selon l'échantillon chez Mankiw, Romer et Weil, $1,5\,\%$ sur les données récentes, contre $4\,\%$ en théorie.\newline
+
+  \item[\manerrarrow] \textbf{Mais} la contrainte $a_2+a_3=0$ est rejetée par les données, hier comme aujourd'hui.\newline
 
   \item[$\Rightarrow$] Même si le modèle de Solow est qualitativement très satisfaisant (on a les signes attendus), il n'est pas quantitativement satisfaisant.\newline
 
@@ -1502,6 +1631,29 @@
 
 \end{frame}
 
+
+%=============================================================================
+\section{Synthèse}
+%=============================================================================
+
+\begin{frame}
+  \frametitle{Ce qu'il faut retenir}
+
+  \begin{itemize}
+
+  \item Le modèle prédit qu'une économie croît d'autant plus vite qu'elle est loin de \emph{son} état stationnaire. Il ne prédit pas que les pays pauvres croissent plus vite que les riches~: c'est vrai seulement si les états stationnaires coïncident.\newline
+
+  \item D'où deux notions~: la \textbf{convergence absolue}, que l'on n'observe que dans l'OCDE, et la \textbf{convergence conditionnelle}, que l'on retrouve partout dès qu'on contrôle $s$ et $n$.\newline
+
+  \item La vitesse de convergence, $\beta = (1-\alpha)(n+x+\delta)$, vaut $4\,\%$ par an pour la calibration usuelle, soit une demi-vie de 17 ans.\newline
+
+  \item Les données en donnent le tiers~: $1,5\,\%$ par an, une demi-vie proche d'un demi-siècle — chez Mankiw, Romer et Weil en 1992 comme sur les données de 2023.\newline
+
+  \item[\dbend] Le modèle est qualitativement juste et quantitativement faux. Comme $\beta$ décroît avec $\alpha$, le rapprocher des données demande une part du capital plus grande, donc une notion de capital plus large~: c'est l'objet du chapitre 3.
+
+  \end{itemize}
+
+\end{frame}
 
 
 \end{document}

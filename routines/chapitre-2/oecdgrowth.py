@@ -19,6 +19,19 @@ from growth.writers import write_tikz
 
 FIRST, LAST = 1950, 2023
 
+
+def convergence_speed(slope, span):
+    """Vitesse de convergence déduite de la pente d'une régression de rattrapage.
+
+    Le transparent « Un modèle pour tester la convergence absolue (4) » donne
+    :math:`a_1 = -(1-e^{-\\beta t})/t`, soit
+    :math:`\\beta = -\\log(1+t\\,a_1)/t`. ``slope`` est exprimée en points de
+    pourcentage par unité de logarithme, comme les taux de croissance
+    renvoyés par ``pwt.growth_rates`` : on la ramène d'abord en fraction.
+    """
+    a1 = slope / 100.0
+    return -np.log(1.0 + span * a1) / span
+
 #: Membres fondateurs et historiques de l'OCDE. La Grèce et la Corée du Sud
 #: ne figurent pas sur la figure, faute d'être observées sur toute la période.
 OECD = ('AUS', 'AUT', 'BEL', 'CAN', 'CHE', 'DEU', 'DNK', 'ESP', 'FIN', 'FRA',
@@ -66,6 +79,11 @@ def main(statistics=False):
               % (LAST, np.std(np.log(level[-1, :]))))
         print('Régression : constante %.6g, pente %.6g, V[pente] = %.6g, t = %.6g'
               % (beta[0], beta[1], var, tstat))
+        residuals = rates - (beta[0] + beta[1] * logged)
+        speed = convergence_speed(beta[1], LAST - FIRST)
+        print('Coefficient de détermination : %.4g' % (1.0 - residuals.var() / rates.var()))
+        print('Vitesse de convergence déduite : %.4g%% par an, demi-vie %.4g ans'
+              % (100.0 * speed, np.log(2.0) / speed))
         print('Étendue des données : x ∈ [%.4g, %.4g], y ∈ [%.4g, %.4g]'
               % (logged.min(), logged.max(), rates.min(), rates.max()))
 

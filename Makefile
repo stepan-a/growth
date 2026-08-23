@@ -31,6 +31,7 @@ tikz: tikz/world-1960-2023.tex \
       tikz/oecd-1950-2023.tex \
       tikz/world-k-y-ratios-1960-2023.tex \
       tikz/golden-rule-1960-2023.tex \
+      tikz/mrw-conditional-1960-2023.tex \
       tikz/fra-population-growth.tex
 
 pgf: pgf/mrw-transition.pgf
@@ -95,6 +96,10 @@ tikz/world-1950-2023.tex tikz/world-1960-2023.tex tikz/world-1960-2023-with-regr
 tikz/oecd-1950-2023.tex: data/pwt110.csv routines/chapitre-2/oecdgrowth.py | $(VENV)
 	@echo "Construction du nuage de convergence des pays de l'OCDE..."
 	@$(PY) routines/chapitre-2/oecdgrowth.py
+
+tikz/mrw-conditional-1960-2023.tex tikz/mrw-partial-1960-2023.tex &: data/pwt110.csv routines/chapitre-2/mrw_replication.py routines/chapitre-2/oecdgrowth.py | $(VENV)
+	@echo "Réplication de Mankiw, Romer et Weil sur les données courantes..."
+	@$(PY) routines/chapitre-2/mrw_replication.py
 
 tikz/world-k-y-ratios-1960-2023.tex: data/pwt110.csv routines/chapitre-1/world_k_over_y_ratios.py | $(VENV)
 	@echo "Construction du nuage des ratios K/Y dans le monde..."

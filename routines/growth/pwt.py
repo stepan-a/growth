@@ -81,6 +81,26 @@ def growth_rates(level, years):
     return ((level[-1, :] / level[0, :]) ** (1.0 / span) - 1.0) * 100.0
 
 
+def regress(design, y):
+    """Régression de ``y`` sur les colonnes de ``design`` (constante incluse).
+
+    Renvoie ``(beta, variance, tstats, r2)``, où ``variance`` est la matrice de
+    variance complète des estimateurs et ``tstats`` le vecteur des statistiques
+    de Student. La matrice de variance est celle des transparents :
+    ``inv(X'X) · SCR / n`` (normalisation par ``n``, sans correction des degrés
+    de liberté). ``r2`` est le coefficient de détermination non ajusté.
+
+    Généralise ``ols``, qui n'admet qu'un seul régresseur, pour la réplication
+    de Mankiw, Romer et Weil (chapitre 2).
+    """
+    beta, *_ = np.linalg.lstsq(design, y, rcond=None)
+    residuals = y - design @ beta
+    n = len(y)
+    variance = np.linalg.inv(design.T @ design) * (residuals @ residuals) / n
+    tstats = beta / np.sqrt(np.diag(variance))
+    return beta, variance, tstats, 1.0 - residuals.var() / y.var()
+
+
 def ols(x, y):
     """Régression de ``y`` sur une constante et ``x``.
 
@@ -89,10 +109,5 @@ def ols(x, y):
     ``inv(X'X) · SCR / n`` (normalisation par ``n``, sans correction des
     degrés de liberté).
     """
-    design = np.column_stack([np.ones(len(x)), x])
-    beta, *_ = np.linalg.lstsq(design, y, rcond=None)
-    residuals = y - design @ beta
-    n = len(y)
-    variance = np.linalg.inv(design.T @ design) * (residuals @ residuals) / n
-    var = variance[1, 1]
-    return beta, var, beta[1] / np.sqrt(var)
+    beta, variance, tstats, _ = regress(np.column_stack([np.ones(len(x)), x]), y)
+    return beta, variance[1, 1], tstats[1]
