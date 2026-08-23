@@ -109,9 +109,9 @@ tikz/golden-rule-1960-2023.tex: data/pwt110.csv routines/chapitre-1/golden_rule.
 	@echo "Construction du nuage de la règle d'or..."
 	@$(PY) routines/chapitre-1/golden_rule.py
 
-pgf/mrw-transition.pgf: routines/chapitre-4/mrw-transition.py | $(VENV)
+pgf/mrw-transition.pgf: routines/chapitre-3/mrw-transition.py | $(VENV)
 	@echo "Construction de la transition du modèle de Mankiw, Romer et Weil..."
-	@$(PY) routines/chapitre-4/mrw-transition.py
+	@$(PY) routines/chapitre-3/mrw-transition.py
 
 # ----------------------------------------------------------------------------
 # Documents

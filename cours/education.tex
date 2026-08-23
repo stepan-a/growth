@@ -5,31 +5,44 @@
 \newcommand{\coursfile}{education}
 \input{preamble.tex}
 
-% Propres à ce chapitre : code Python (minted, nécessite --shell-escape) et
-% import de la figure ../pgf/mrw-transition.pgf.
+% Propres à ce chapitre : code Python (minted, nécessite --shell-escape),
+% import de la figure ../pgf/mrw-transition.pgf et tableau de la table V.
 \usepackage{minted}
 \usepackage{import}
+\usepackage{booktabs}
 
 \begin{document}
 
 \title{Croissance\\\small{Modèle de Solow avec capital humain}}
 \author[S. Adjemian]{Stéphane Adjemian}
 \institute{\texttt{stephane.adjemian@univ-lemans.fr}}
-\date{Novembre 2022}
+\date{Août 2026}
 
 \begin{frame}
   \titlepage{}
 \end{frame}
 
+\begin{frame}
+  \frametitle{Plan}
+  \tableofcontents
+\end{frame}
+
+
+%=============================================================================
+\section{Un second facteur accumulable}
+%=============================================================================
+
 
 \begin{frame}
+  \frametitle{Pourquoi un second facteur accumulable~?}
+  \framesubtitle{Motivation (a)}
 
   \begin{itemize}
 
-  \item Le modèle de Solow, n'est pas quantitativement satisfaisant~:
+  \item Le modèle de Solow n'est pas quantitativement satisfaisant~:
     \medskip
     \begin{itemize}
-    \item Les élasticités ont les signes attendus mais les restrictions sur celles-ci sont rejetés par les données.
+    \item Les élasticités ont les signes attendus mais les restrictions sur celles-ci sont rejetées par les données.
     \item La vitesse de convergence est bien positive, mais elle est moins importante que suggéré par le modèle.\newline
     \end{itemize}
 
@@ -41,7 +54,7 @@
     \]
 
   \item Le salaire ne rémunère pas seulement le travail, mais aussi un capital
-    attaché au travailleur~: le capital humain. Une part du salaire rémunère le
+    attaché au travailleur~: le capital humain. Une part du salaire rémunère
     l'éducation et l'expérience accumulée par le travailleur.\newline
 
   \item On devrait pouvoir réduire la vitesse de convergence théorique en
@@ -53,7 +66,8 @@
 
 
 \begin{frame}
-  \frametitle{Deux stocks}
+  \frametitle{Pourquoi un second facteur accumulable~?}
+  \framesubtitle{Deux stocks (b)}
 
   \begin{itemize}
 
@@ -61,7 +75,7 @@
     \medskip
     \begin{itemize}
     \item $K$ le stock de capital physique.
-    \item $H$ le stock de capital humain
+    \item $H$ le stock de capital humain.
     \end{itemize}
 
     \bigskip
@@ -69,7 +83,7 @@
   \item[$\Rightarrow$] Épargne dans ces deux facteurs~:
     \[
       \begin{cases}
-        s_k\in[0,1]&\text{ taux d'épargne en capital physique,}\\
+        s_K\in[0,1]&\text{ taux d'épargne en capital physique,}\\
         s_H\in[0,1]&\text{ taux d'épargne en capital humain.}\\
       \end{cases}
     \]
@@ -87,7 +101,8 @@
 
 
 \begin{frame}
-  \frametitle{Une fonction de production à trois facteurs}
+  \frametitle{Pourquoi un second facteur accumulable~?}
+  \framesubtitle{Une fonction de production à trois facteurs (c)}
 
   \begin{itemize}
 
@@ -98,11 +113,11 @@
     \]
     \medskip
 
-  \item Les élasticités $\alpha$ et $\lambda$ sont positives et inférieures à un $\Rightarrow$ Les rendements marginaux par rapport au capital physique et au capital humain sont positif et décroissants.\newline
+  \item Les élasticités $\alpha$ et $\lambda$ sont positives et inférieures à un $\Rightarrow$ Les rendements marginaux par rapport au capital physique et au capital humain sont positifs et décroissants.\newline
 
   \item On suppose aussi que $\alpha+\lambda<1$, autrement la production serait décroissante par rapport à la quantité de travail efficace.\newline
 
-  \item[$\Rightarrow$] Le rendement marginal par rapport aux deux stocks est décroissant (si on multiplie $K$ et $L$ par $\mu>1$, le facteur de croissance de la production est inférieur à $\mu$).
+  \item[$\Rightarrow$] Le rendement marginal par rapport aux deux stocks est décroissant (si on multiplie $K$ et $H$ par $\mu>1$, le facteur de croissance de la production est inférieur à $\mu$).
 
   \end{itemize}
 
@@ -111,7 +126,8 @@
 
 
 \begin{frame}
-  \frametitle{Dynamiques}
+  \frametitle{Pourquoi un second facteur accumulable~?}
+  \framesubtitle{Dynamiques de la population et de la technologie (d)}
 
   \begin{itemize}
 
@@ -132,7 +148,7 @@
 
   \item La seule différence ici est le taux d'épargne, spécifique à chaque type de capital.\newline
 
-  \item Nous supposons que le taux de dépréciation est le même pour les deux stocks. Nous pourrions relâcher cette hypothèse, mais, in fine, pour l'analyse empirique nous ne pourrions distinguer des deux.
+  \item Nous supposons que le taux de dépréciation est le même pour les deux stocks. Nous pourrions relâcher cette hypothèse, mais, \emph{in fine}, pour l'analyse empirique nous ne pourrions pas les distinguer.
 
   \end{itemize}
 
@@ -140,11 +156,12 @@
 
 
 \begin{frame}
-  \frametitle{Équations fondamentales du modèle de Solow (1)}
+  \frametitle{Équations fondamentales}
+  \framesubtitle{Stationnariser les deux stocks (a)}
 
   \begin{itemize}
 
-  \item Comme dans les chapitres II et III, on stationarise le modèle pour étudier la dynamique des variables.\newline
+  \item Comme dans les chapitres I et II, on stationnarise le modèle pour étudier la dynamique des variables.\newline
 
   \item On veut déterminer la dynamique des stocks (capital physique et capital humain) par tête efficace $\hat k = K/(AL)$ et $\hat h = H/(AL)$ $\Rightarrow$ Un système de deux équations différentielles.\newline
 
@@ -163,7 +180,7 @@
       \begin{column}{0.5\textwidth}  %%<--- here
         \[
           \begin{split}
-            \dot{\hat h} &= \frac{\dot K}{AL}-(n+x)\hat h\\
+            \dot{\hat h} &= \frac{\dot H}{AL}-(n+x)\hat h\\
                          &= \frac{s_HY-\delta H}{AL}-(n+x)\hat h \\
                          &= s_H\hat y - (n+x+\delta) \hat h
           \end{split}
@@ -177,7 +194,8 @@
 
 
 \begin{frame}
-  \frametitle{Équations fondamentales du modèle de Solow (2)}
+  \frametitle{Équations fondamentales}
+  \framesubtitle{Production par tête efficace et système différentiel (b)}
 
   \begin{itemize}
 
@@ -205,13 +223,14 @@
 
 
 \begin{frame}
-  \frametitle{Équations fondamentales du modèle de Solow (3)}
+  \frametitle{Équations fondamentales}
+  \framesubtitle{Effets croisés (c)}
 
   \begin{itemize}
 
   \item La variation du stock de capital physique par tête efficace dépend du niveau du stock de capital physique par tête efficace \textbf{et aussi} du niveau du stock de capital humain par tête efficace.\newline
 
-  \item La variation du stock de capital humain par tête efficace dépend du niveau du stock de capital humain par tête efficace \textbf{et aussi} du niveau du stock de capital physiques par tête efficace.\newline
+  \item La variation du stock de capital humain par tête efficace dépend du niveau du stock de capital humain par tête efficace \textbf{et aussi} du niveau du stock de capital physique par tête efficace.\newline
 
   \item[$\Rightarrow$] Effets croisés, potentiellement non triviaux.\newline
 
@@ -224,14 +243,20 @@
 \end{frame}
 
 
+%=============================================================================
+\section{État stationnaire}
+%=============================================================================
+
+
 \begin{frame}
-  \frametitle{État stationnaire (1)}
+  \frametitle{État stationnaire}
+  \framesubtitle{Le rapport des deux stocks (a)}
 
   \begin{itemize}
 
   \item À l'état stationnaire on doit avoir~: $\dot{\hat k} = \dot{\hat h} = 0$.\newline
 
-  \item L'état stationnaire $(\hat h^\star, \hat k^\star)$ doit vérifier :
+  \item L'état stationnaire $(\hat h^\star, \hat k^\star)$ doit vérifier~:
     \[
       \begin{cases}
         s_K \left.\hat k^\star\right.^\alpha \left.\hat h^\star\right.^\lambda  &=  (n+x+\delta) \hat k^\star \\
@@ -256,13 +281,14 @@
 
 
 \begin{frame}
-  \frametitle{État stationnaire (2)}
+  \frametitle{État stationnaire}
+  \framesubtitle{Capital humain par tête efficace (b)}
 
   \begin{itemize}
 
     \item[$\Rightarrow$] À long terme, les taux de croissance de $k$ et $h$ sont identiques.\newline
 
-    \item En substituant $\hat k^\star = (s_K/s_H)\hat h^\star$ dans la second équation du système, on obtient une équation dont la seule inconnue est $\hat h^\star$~:
+    \item En substituant $\hat k^\star = (s_K/s_H)\hat h^\star$ dans la seconde équation du système, on obtient une équation dont la seule inconnue est $\hat h^\star$~:
       \[
         s_H \left( \frac{s_K}{s_H} \hat h^\star\right)^{\alpha}\left. \hat h^\star\right.^{\lambda} = (n+x+\delta)\hat h^\star
       \]
@@ -288,7 +314,8 @@
 
 
 \begin{frame}
-  \frametitle{État stationnaire (3)}
+  \frametitle{État stationnaire}
+  \framesubtitle{Capital physique et production par tête efficace (c)}
 
   \begin{itemize}
 
@@ -311,34 +338,12 @@
 
 
 \begin{frame}
-  \frametitle{État stationnaire (3)}
+  \frametitle{État stationnaire}
+  \framesubtitle{Élasticités du niveau de long terme (d)}
 
   \begin{itemize}
 
-    \item De la même façon, en substituant $\hat h^\star = (s_H/s_K)\hat k^\star$ dans la première équation du système, on obtient~:
-      \medskip
-      \[
-        \hat k^\star = \left(\frac{s_K^{1-\lambda} s_H^{\lambda}}{n+x+\delta}\right)^{\frac{1}{1-\alpha-\lambda}}
-      \]
-      \medskip
-
-    \item En substituant, les expressions pour $\hat h^{\star}$ et $\hat k^{\star}$ dans la fonction de production par tête efficace, on obtient~:
-      \[
-        \hat y^{\star} = \left(\frac{s_K^{1-\lambda} s_H^{\lambda}}{n+x+\delta}\right)^{\frac{\alpha}{1-\alpha-\lambda}}
-        \left(\frac{s_K^\alpha s_H^{1-\alpha}}{n+x+\delta}\right)^{\frac{\lambda}{1-\alpha-\lambda}}
-      \]
-
-  \end{itemize}
-
-\end{frame}
-
-
-\begin{frame}
-  \frametitle{État stationnaire (4)}
-
-  \begin{itemize}
-
-  \item La production par tête à l'état stationnaire peut s'écrire~:
+  \item La production par tête efficace à l'état stationnaire peut s'écrire~:
     \[
       \hat y^\star =  s_K^{\frac{\alpha}{1-\alpha-\lambda}}s_H^{\frac{\lambda}{1-\alpha-\lambda}}(n+x+\delta)^{-\frac{\alpha+\lambda}{1-\alpha-\lambda}}
     \]
@@ -357,15 +362,16 @@
 
 
 \begin{frame}
-  \frametitle{État stationnaire (5)}
+  \frametitle{État stationnaire}
+  \framesubtitle{Statique comparative et règle d'or (e)}
 
   \begin{itemize}
 
-  \item Comme dans le chapitre II, $\hat y^\star$ est une fonction décroissante du taux de dépréciation du capital par tête efficace.\newline
+  \item Comme dans le chapitre I, $\hat y^\star$ est une fonction décroissante du taux de dépréciation du capital par tête efficace.\newline
 
   \item Une augmentation du taux d'épargne (en capital physique ou humain) induit une augmentation des niveaux de long terme des deux stocks, et donc de la production par tête.\newline
 
-  \item Comme dans le chapitre II, l'effet d'une variation des taux d'épargne sur la consommation à long terme est ambiguë~:
+  \item Comme dans le chapitre I, l'effet d'une variation des taux d'épargne sur la consommation à long terme est ambigu~:
     \[
       \hat c^{\star} = (1-s_K-s_H)s_K^{\frac{\alpha}{1-\alpha-\lambda}}s_H^{\frac{\lambda}{1-\alpha-\lambda}}(n+x+\delta)^{-\frac{\alpha+\lambda}{1-\alpha-\lambda}}
     \]
@@ -377,12 +383,18 @@
 \end{frame}
 
 
+%=============================================================================
+\section{Dynamique de transition}
+%=============================================================================
+
+
 \begin{frame}
-  \frametitle{Représentation graphique de la transition (1)}
+  \frametitle{Diagramme des phases}
+  \framesubtitle{Pourquoi un plan et non une demi-droite (a)}
 
   \begin{itemize}
 
-  \item Il n'est plus possible de représenter aussi simplement la dynamique de $\hat k$ sur une demi-droite, comme dans le chapitre II où la dynamique du modèle se résumait à la dynamique de $\hat k$.\newline
+  \item Il n'est plus possible de représenter aussi simplement la dynamique de $\hat k$ sur une demi-droite, comme dans le chapitre I où la dynamique du modèle se résumait à la dynamique de $\hat k$.\newline
 
   \item Ici, il faut que nous suivions simultanément deux variables, $\hat k$ et $\hat h$, dont les dynamiques sont interdépendantes.\newline
 
@@ -398,8 +410,8 @@
 
 
 \begin{frame}
-  \frametitle{Représentation graphique de la transition (2)}
-  \framesubtitle{$\dot{\hat k}>0$}
+  \frametitle{Diagramme des phases}
+  \framesubtitle{La frontière $\dot{\hat k}=0$ (b)}
   \begin{itemize}
 
   \item Déterminons l'ensemble des points $(\hat h, \hat k)$ tels que $\dot{\hat k}>0$.\newline
@@ -424,13 +436,13 @@
 
 
 \begin{frame}
-  \frametitle{Représentation graphique de la transition (3)}
-  \framesubtitle{$\dot{\hat h}>0$}
+  \frametitle{Diagramme des phases}
+  \framesubtitle{La frontière $\dot{\hat h}=0$ (c)}
   \begin{itemize}
 
   \item Déterminons l'ensemble des points $(\hat h, \hat k)$ tels que $\dot{\hat h}>0$.\newline
 
-  \item Nous savons que le stock de capital physique par tête efficace s'accroît si et seulement si~:
+  \item Nous savons que le stock de capital humain par tête efficace s'accroît si et seulement si~:
     \[
       s_H\hat k^\alpha \hat h^\lambda - (n+x+\delta) \hat h > 0
     \]
@@ -438,11 +450,11 @@
       \Leftrightarrow s_H \hat k^{\alpha} > (n+x+\delta) \hat h^{1-\lambda} \quad\text{ en supposant }\hat h>0
     \]
     \[
-      \Leftrightarrow \hat k > \left(\frac{n+x+\delta}{s_K}\right)^{\frac{1}{\alpha}} \hat h^{\frac{1-\lambda}{\alpha}}\equiv \varphi_{\hat h}(\hat h)
+      \Leftrightarrow \hat k > \left(\frac{n+x+\delta}{s_H}\right)^{\frac{1}{\alpha}} \hat h^{\frac{1-\lambda}{\alpha}}\equiv \varphi_{\hat h}(\hat h)
     \]
     où $\frac{1-\lambda}{\alpha}>1$ car $\alpha+\lambda<1$.\newline
 
-  \item $\varphi_{\hat k}(\hat h)$ est une fonction monotone croissante et convexe (car la puissance sur $\hat h$ est inférieure à un). On a $\lim_{\hat h\rightarrow 0^+}\varphi_{\hat k}(\hat h) = 0$ et $\lim_{\hat h\rightarrow \infty}\varphi_{\hat k}(\hat h) = \infty$.\newline
+  \item $\varphi_{\hat h}(\hat h)$ est une fonction monotone croissante et convexe (car la puissance sur $\hat h$ est supérieure à un). On a $\lim_{\hat h\rightarrow 0^+}\varphi_{\hat h}(\hat h) = 0$ et $\lim_{\hat h\rightarrow \infty}\varphi_{\hat h}(\hat h) = \infty$.\newline
 
   \end{itemize}
 
@@ -450,8 +462,8 @@
 
 
 \begin{frame}
-  \frametitle{Représentation graphique de la transition (4)}
-  \framesubtitle{$\dot{\hat k}>0$ et $\dot{\hat h}>0$}
+  \frametitle{Diagramme des phases}
+  \framesubtitle{Les quatre régions (d)}
   \begin{itemize}
 
   \item On a~:
@@ -465,7 +477,7 @@
 
     \bigskip
 
-  \item Partitionnnement du plan en quatre régions~:\newline
+  \item Partitionnement du plan en quatre régions~:\newline
     \begin{itemize}
     \item[I]  $\dot{\hat k}>0 \land \dot{\hat h}>0 \quad \Leftrightarrow \quad \hat k < \varphi_{\hat k}(\hat h) \land \hat k > \varphi_{\hat h}(\hat h)$
     \item[II] $\dot{\hat k}<0 \land \dot{\hat h}>0  \quad \Leftrightarrow \quad \hat k > \varphi_{\hat k}(\hat h) \land \hat k > \varphi_{\hat h}(\hat h)$
@@ -479,8 +491,8 @@
 
 
 \begin{frame}
-  \frametitle{Représentation graphique de la transition (5)}
-  \framesubtitle{$\dot{\hat k}=0$ et $\dot{\hat h}=0$}
+  \frametitle{Diagramme des phases}
+  \framesubtitle{Franchir les frontières (e)}
   \begin{itemize}
 
   \item Le long de la frontière $\varphi_{\hat k}$ les variations de $\hat k$ sont nulles.\newline
@@ -501,8 +513,8 @@
 
 
 \begin{frame}
-  \frametitle{Représentation graphique de la transition (6)}
-  \framesubtitle{Diagramme des phases}
+  \frametitle{Diagramme des phases}
+  \framesubtitle{Le diagramme (f)}
 
 \begin{center}
     \begin{tikzpicture}[yscale=.8, scale=.5]
@@ -545,7 +557,8 @@
 
 
 \begin{frame}
-  \frametitle{Représentation graphique de la transition (7)}
+  \frametitle{Diagramme des phases}
+  \framesubtitle{Lecture des trajectoires (g)}
 
   \begin{itemize}
 
@@ -567,11 +580,12 @@
 
 
 \begin{frame}
-  \frametitle{Dynamique de la production par tête efficace (1)}
+  \frametitle{Dynamique de la production par tête efficace}
+  \framesubtitle{La transition est-elle monotone~? (a)}
 
   \begin{itemize}
 
-  \item La dynamique de la production par tête efficce est-elle monotone~?\newline
+  \item La dynamique de la production par tête efficace est-elle monotone~?\newline
 
   \item Difficile à dire en toute généralité avec le modèle non linéaire.\newline
 
@@ -594,95 +608,96 @@
 
 
 \begin{frame}[fragile]
-  \frametitle{Dynamique de la production par tête efficace (2)}
+  \frametitle{Dynamique de la production par tête efficace}
+  \framesubtitle{Simuler le modèle (b)}
 
   \begin{itemize}
 
-  \item On peut très simplement simuler le modèle à l'aide d'un code en \href{https://www.python.org}{Python} et de la librairie \href{https://scipy.org}{Scipy} qui propose des algorithmes pour résoudre des systèmes d'équations différentelles.\newline
+  \item On peut très simplement simuler le modèle à l'aide d'un code en \href{https://www.python.org}{Python} et de la librairie \href{https://scipy.org}{Scipy} qui propose des algorithmes pour résoudre des systèmes d'équations différentielles.\newline
 
-  \item Une fonction pour définir le problème à résoudre :\newline
+  \item Une première fonction, écrite sur les niveaux $(\hat k, \hat h)$~:
 
   \end{itemize}
 
-\begin{center}
-
   \begin{minted}[linenos=true,fontsize=\scriptsize]{python}
-    def dotVariables(X, t, alpha, lambd, sK, sH, n, x, delta):
-        y = X[0]**alpha * X[1]**lambd   # production par tête efficace
-        dX = np.zeros(2)
-        dX[0] = sK*y - (n+x+delta)*X[0] # variation de khat
-        dX[1] = sH*y - (n+x+delta)*X[1] # variation de hhat
-        return dX
+def dotVariables__(X, t, alpha, lambd, sK, sH, n, x, delta):
+    y = X[0]**alpha * X[1]**lambd       # production par tête efficace
+    dX = np.zeros(2)
+    dX[0] = sK*y - (n+x+delta)*X[0]     # variation de khat
+    dX[1] = sH*y - (n+x+delta)*X[1]     # variation de hhat
+    return dX
   \end{minted}
 
-  \bigskip
+  \begin{itemize}
+  \item[\dbend] Elle ne suffit pas~: l'algorithme d'intégration s'aventure dans des régions où $\hat k$ ou $\hat h$ sont négatifs, et les puissances n'y sont pas définies. On réécrit donc le système sur les \textbf{logarithmes} des stocks, qui parcourent tout l'axe réel~:
+  \end{itemize}
 
   \begin{minted}[linenos=true,fontsize=\scriptsize]{python}
-    def dotVariables(X, t, alpha, lambd, sK, sH, n, x, delta):
-        y = np.exp(X[0]*alpha+X[1]*lambd)
-        dX = np.zeros(2)
-        dX[0] = sK*y - (n+x+delta)*np.exp(X[0])
-        dX[1] = sH*y - (n+x+delta)*np.exp(X[1])
-        return dX
-  \end{minted}
-
-\end{center}
-
-\end{frame}
-
-
-\begin{frame}[fragile]
-  \frametitle{Dynamique de la production par tête efficace (3)}
-
-
-  \begin{minted}[linenos=true,fontsize=\scriptsize]{python}
-    import matplotlib.pyplot as plt
-    import numpy as np
-    from scipy.integrate import odeint
-
-    # Discrétisation du temps et étalonnage
-    t = np.linspace(0, 70, 100000)
-    alpha = lambd = .3333333333
-    sK, sH = .15,.10
-    n = x = delta = .02
-
-    # État stationnaire
-    kstar = (sK**(1-lambd)*sH**lambd/(n+x+d))**(1/(1-alpha-lambd))
-    hstar = (sK**alpha*sH**(1-alpha)/(n+x+d))**(1/(1-alpha-lambd))
-    ystar = kstar**alpha*hstar**lambd
-
-    # Conditions initiales (en logarithme)
-    X0 = np.array([np.log(1.6*kstar), np.log(0.6*hstar)])
-
-    # Résolution de l'équation différentielle
-    Paths = odeint(dotVariables, X0, t, args=(alpha, lambd, sK, sH, n, x, delta))
-    khat, hhat, = np.exp(Paths[:,0]), np.exp(Paths[:,1])
-    yhat = khat**alpha * hhat**lambd
-
-    s = t[t<=50]
-    plt.plot(s, yhat[0:s.size])
-    plt.plot([0, s[s.size-1]], [ystar, ystar])
+def dotVariables(X, t, alpha, lambd, sK, sH, n, x, delta):
+    y = np.exp(X[0])**alpha * np.exp(X[1])**lambd
+    dX = np.zeros(2)
+    dX[0] = sK*y - (n+x+delta)*np.exp(X[0])
+    dX[1] = sH*y - (n+x+delta)*np.exp(X[1])
+    return dX
   \end{minted}
 
 \end{frame}
 
 
 \begin{frame}[fragile]
-  \frametitle{Dynamique de la production par tête efficace (4)}
+  \frametitle{Dynamique de la production par tête efficace}
+  \framesubtitle{Simuler le modèle (c)}
 
-  \bigskip
+
+  \begin{minted}[linenos=true,fontsize=\scriptsize]{python}
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.integrate import odeint
+
+# Discrétisation du temps et étalonnage
+t = np.linspace(0, 70, 1000)
+alpha = lambd = .3333333333
+sK, sH = .15, .10
+n = x = delta = .02
+d = n + x + delta
+
+# État stationnaire
+kstar = (sK**(1-lambd)*sH**lambd/d)**(1/(1-alpha-lambd))
+hstar = (sK**alpha*sH**(1-alpha)/d)**(1/(1-alpha-lambd))
+ystar = kstar**alpha*hstar**lambd
+
+# Conditions initiales (en logarithme)
+X0 = np.array([np.log(1.6*kstar), np.log(0.6*hstar)])
+
+# Résolution du système d'équations différentielles
+paths = odeint(dotVariables, X0, t, args=(alpha, lambd, sK, sH, n, x, delta))
+khat, hhat = np.exp(paths[:,0]), np.exp(paths[:,1])
+yhat = khat**alpha * hhat**lambd
+
+s = t[t<=50]
+plt.plot(s, yhat[0:s.size], 'b-')
+plt.plot([0, s[s.size-1]], [ystar, ystar], 'r--')
+  \end{minted}
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+  \frametitle{Dynamique de la production par tête efficace}
+  \framesubtitle{Une transition non monotone (d)}
 
   \begin{figure}
-    \scalebox{.55}{
+    \scalebox{.5}{
     \import{../pgf}{mrw-transition.pgf}}
-    \caption{\textbf{Transition de  la production par tête efficace}, avec $\hat k(0)=1,6 \hat k^{\star}$ et $\hat h(0)=0,6 \hat h^{\star}$ (voir le code pour les valeurs des paramètres).}
+    \caption{\small\textbf{Transition de la production par tête efficace}, avec $\hat k(0)=1,6\,\hat k^{\star}$ et $\hat h(0)=0,6\,\hat h^{\star}$. Code~: \texttt{routines/chapitre-3/mrw-transition.py}.}
   \end{figure}
 
 \end{frame}
 
 
 \begin{frame}
-  \frametitle{Dynamique de la production par tête efficace (5)}
+  \frametitle{Dynamique de la production par tête efficace}
+  \framesubtitle{Divergence temporaire (e)}
 
   \begin{itemize}
 
@@ -702,12 +717,18 @@
 \end{frame}
 
 
+%=============================================================================
+\section{Vitesse de convergence et estimation}
+%=============================================================================
+
+
 \begin{frame}
-  \frametitle{Approximation de la dynamique (1)}
+  \frametitle{Approximation de la dynamique}
+  \framesubtitle{Linéariser un système (a)}
 
   \begin{itemize}
 
-  \item Pour amener le modèle aux données, comme dans le chapitre III, nous allons approximer le modèle avec un développement de Taylor à l'ordre 1.\newline
+  \item Pour amener le modèle aux données, comme dans le chapitre II, nous allons approximer le modèle avec un développement de Taylor à l'ordre 1.\newline
 
   \item Supposons que nous souhaitions approximer le système~:
     \[
@@ -726,7 +747,8 @@
 
 
 \begin{frame}
-  \frametitle{Approximation de la dynamique (2)}
+  \frametitle{Approximation de la dynamique}
+  \framesubtitle{Diagonaliser la jacobienne (b)}
 
   \begin{itemize}
 
@@ -746,18 +768,19 @@
 
   \item On peut résoudre ce système d'équations en résolvant $n$ équations différentielles linéaires à coefficients constants et sans second membre.\newline
 
-  \item Il suffit de diagonaliser la matrice $J_F(X^\star)$ (au pire on peut triangulariser la matrice), c'est-à-dire réécrire la matrice jacobienne~:
+  \item Il suffit de diagonaliser $J_F(X^\star)$ (au pire de la triangulariser), c'est-à-dire de la réécrire~:
     \[
       J_F(X^\star) = P \Delta P^{-1}
     \]
-    où $\Delta$ est une matrice diagonale (avec les valeurs propre de $J_F(X^\star)$ le long de la diagonale) et $P$ une matrice de changement de base (formée avec les vecteurs propres associés).
+    où $\Delta$ est une matrice diagonale (avec les valeurs propres de $J_F(X^\star)$ le long de la diagonale) et $P$ une matrice de changement de base (formée avec les vecteurs propres associés).
 
   \end{itemize}
 \end{frame}
 
 
 \begin{frame}
-  \frametitle{Approximation de la dynamique (3)}
+  \frametitle{Approximation de la dynamique}
+  \framesubtitle{Découpler le système (c)}
 
   \begin{itemize}
 
@@ -775,7 +798,7 @@
 
   \item Puisque la matrice $\Delta$ est diagonale, nous avons maintenant un système de $n$ EDL indépendantes à coefficients constants sans second membre à résoudre. Nous savons déjà résoudre ces équations.\newline
 
-  \item En notant $\dot z_i(t) = \delta_i z_i(t)$ la i-ème équation, on obtient $z_i(t) = e^{\delta_i t}$.\newline
+  \item En notant $\dot z_i(t) = \mu_i z_i(t)$ la $i$-ème équation, où $\mu_i$ est la $i$-ème valeur propre (à ne pas confondre avec le taux de dépréciation $\delta$), on obtient $z_i(t) = z_i(0)e^{\mu_i t}$.\newline
 
   \item On peut revenir à $\mathcal X(t)$ en prémultipliant $\mathcal Z(t)$ par $P$.
 
@@ -784,7 +807,8 @@
 
 
 \begin{frame}
-  \frametitle{Approximation de la dynamique (4)}
+  \frametitle{Approximation de la dynamique}
+  \framesubtitle{La jacobienne du modèle (d)}
 
   \begin{itemize}
 
@@ -792,8 +816,8 @@
     \[
       J_F(X) =
       \begin{pmatrix}
-        s_K\alpha\frac{\hat y}{\hat k}-(n+x+\delta) & s_K\lambda\frac{\hat y}{\hat k} \\
-        s_H\alpha\frac{\hat y}{\hat k} & s_H\lambda\frac{\hat y}{\hat k}-(n+x+\delta)
+        s_K\alpha\frac{\hat y}{\hat k}-(n+x+\delta) & s_K\lambda\frac{\hat y}{\hat h} \\
+        s_H\alpha\frac{\hat y}{\hat k} & s_H\lambda\frac{\hat y}{\hat h}-(n+x+\delta)
       \end{pmatrix}
     \]
 
@@ -822,7 +846,8 @@
 
 
 \begin{frame}
-  \frametitle{Approximation de la dynamique (5)}
+  \frametitle{Approximation de la dynamique}
+  \framesubtitle{Vecteurs propres et changement de base (e)}
 
   \begin{itemize}
 
@@ -871,7 +896,8 @@
 
 
 \begin{frame}
-  \frametitle{Approximation de la dynamique (6)}
+  \frametitle{Approximation de la dynamique}
+  \framesubtitle{Les variables découplées (f)}
 
   \begin{itemize}
 
@@ -907,7 +933,8 @@
 
 
 \begin{frame}
-  \frametitle{Approximation de la dynamique (7)}
+  \frametitle{Approximation de la dynamique}
+  \framesubtitle{Retour aux stocks (g)}
 
   \begin{itemize}
 
@@ -944,7 +971,8 @@
 
 
 \begin{frame}
-  \frametitle{Approximation de la dynamique (8)}
+  \frametitle{Approximation de la dynamique}
+  \framesubtitle{La vitesse de convergence (h)}
 
   \begin{itemize}
 
@@ -971,7 +999,8 @@
 
 
 \begin{frame}
-  \frametitle{Approximation de la dynamique (9)}
+  \frametitle{Approximation de la dynamique}
+  \framesubtitle{Croissance prédite et condition initiale (i)}
 
   \begin{itemize}
 
@@ -989,7 +1018,7 @@
 
     \medskip
     
-  \item En supposant que les économies sont hétérogènes par rapport à $s_k$, $s_H$, $n$ et les conditions initiales, le taux de croissance de l'économie $i$ prédit par le modèle est~:
+  \item En supposant que les économies sont hétérogènes par rapport à $s_K$, $s_H$, $n$ et les conditions initiales, le taux de croissance de l'économie $i$ prédit par le modèle est~:
 
     \medskip
 
@@ -1005,7 +1034,8 @@
 
 
 \begin{frame}
-  \frametitle{Tester le modèle de Solow avec capital humain (1)}
+  \frametitle{Tester le modèle}
+  \framesubtitle{Hypothèse sur l'efficacité initiale du travail (a)}
 
   \begin{itemize}
 
@@ -1034,7 +1064,8 @@
 
 
 \begin{frame}
-  \frametitle{Tester le modèle de Solow avec capital humain (2)}
+  \frametitle{Tester le modèle}
+  \framesubtitle{Le modèle empirique (b)}
 
   \begin{itemize}
 
@@ -1059,13 +1090,162 @@
 
 
 \begin{frame}
-  \frametitle{Tester le modèle de Solow avec capital humain (3)}
-  \framesubtitle{Test de la convergence conditionnelle par Mankiw, Romer et Weil}
+  \frametitle{Tester le modèle}
+  \framesubtitle{Table V de Mankiw, Romer et Weil (c)}
 
   \begin{center}
     \includegraphics[scale=.40]{../img/mrw-table-5.png}
   \end{center}
 
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Tester le modèle}
+  \framesubtitle{Lecture de la table V (d)}
+
+  \bigskip
+
+  \begin{itemize}
+
+  \item Les quatre signes prédits sont là, dans les trois échantillons~: $\hat a_1>0$ et $\hat a_2>0$ sur les deux taux d'épargne, $\hat a_3<0$ sur la démographie, $\hat a_4<0$ sur la condition initiale.\newline
+
+  \item La contrainte $a_1+a_2+a_3=0$ était rejetée par le modèle sans capital humain~; les auteurs ne la rejettent plus une fois le capital humain introduit.\newline
+
+  \item Le pouvoir explicatif progresse nettement~: $\bar R^2 = 0{,}46$ contre $0{,}38$ pour le modèle sans capital humain sur le même échantillon non pétrolier.\newline
+
+  \item[$\Rightarrow$] Qualitativement, le modèle augmenté fait au moins aussi bien. Reste la question qui a ouvert le chapitre~: qu'en est-il de la \textbf{vitesse de convergence}~?
+
+  \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Tester le modèle}
+  \framesubtitle{Retour aux paramètres structurels (e)}
+
+  \bigskip
+
+  \begin{itemize}
+
+  \item Les coefficients estimés sont des fonctions connues de $\alpha$ et $\lambda$. En divisant par $-\hat a_4 = \frac{1-e^{-\beta t}}{t}$, les facteurs communs disparaissent~:
+    \[
+      \frac{\hat a_1}{-\hat a_4} = \frac{\alpha}{1-\alpha-\lambda}
+      \quad\text{ et }\quad
+      \frac{\hat a_2}{-\hat a_4} = \frac{\lambda}{1-\alpha-\lambda}
+    \]
+
+    \medskip
+
+  \item Deux équations, deux inconnues~: on en tire $\alpha$ et $\lambda$. Sur l'échantillon non pétrolier, $\nicefrac{0{,}524}{0{,}289} = 1{,}81$ et $\nicefrac{0{,}233}{0{,}289} = 0{,}81$, d'où~:
+    \[
+      \hat\alpha = 0{,}50 \quad\text{ et }\quad \hat\lambda = 0{,}22
+    \]
+
+    \medskip
+
+  \item[\dbend] La part du capital ressort donc bien \textbf{au dessus de $\nicefrac{1}{3}$} — c'est précisément ce que réclamait la première frame de ce chapitre pour ralentir la convergence théorique.
+
+  \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Tester le modèle}
+  \framesubtitle{Le verdict (f)}
+
+  \bigskip
+
+  \begin{itemize}
+
+  \item La vitesse théorique du modèle augmenté est $\beta = (1-\alpha-\lambda)(n+x+\delta)$. Avec $\hat\alpha$ et $\hat\lambda$ ci-dessus et la calibration usuelle $n+x+\delta = 0{,}06$~:
+
+    \medskip
+
+    \begin{center}
+      \small
+      \begin{tabular}{lcccc}
+        \toprule
+        Échantillon & $\hat\alpha$ & $\hat\lambda$ & $\beta$ théorique & $\hat\beta$ estimé\\
+        \midrule
+        Non pétrolier & 0,50 & 0,22 & 1,7~\% & 1,4~\%\\
+        Intermédiaire & 0,46 & 0,23 & 1,9~\% & 1,8~\%\\
+        OCDE & 0,35 & 0,23 & 2,5~\% & 2,0~\%\\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+
+    \medskip
+
+  \item Sans capital humain, la théorie opposait $4\,\%$ aux $1{,}5\,\%$ mesurés. Avec le capital humain, les deux colonnes se rejoignent.\newline
+
+  \item[$\Rightarrow$] Élargir la notion de capital réconcilie la vitesse de convergence théorique et les données. C'était l'objet de ce chapitre.
+
+  \end{itemize}
+
+\end{frame}
+
+
+\begin{notes}
+
+  \begin{list}{$\bullet$}{}
+
+  \item Le calcul de $\hat\alpha$ et $\hat\lambda$ n'utilise que trois nombres de
+    la table~: les coefficients de $\ln(I/\text{GDP})$, de $\ln(\text{SCHOOL})$
+    et de $\ln(Y_{60})$. En posant $r_1 = \nicefrac{\hat a_1}{-\hat a_4}$ et
+    $r_2 = \nicefrac{\hat a_2}{-\hat a_4}$, on a
+    $\alpha = \nicefrac{r_1}{(1+r_1+r_2)}$ et
+    $\lambda = \nicefrac{r_2}{(1+r_1+r_2)}$, puisque
+    $1-\alpha-\lambda = \nicefrac{1}{(1+r_1+r_2)}$.
+
+  \item La variable dépendante de Mankiw, Romer et Weil est la variation du
+    logarithme du PIB par tête \emph{sur les vingt-cinq années} 1960-1985, et
+    non un taux annuel~: leurs coefficients portent donc sur $1-e^{-\beta t}$
+    avec $t=25$, et non sur $\nicefrac{(1-e^{-\beta t})}{t}$. C'est ce qui
+    explique l'ordre de grandeur de $-0{,}289$ pour $\hat a_4$. On peut le
+    vérifier avec la dernière ligne de la table, qui donne le $\hat\beta$
+    implicite~: $1-e^{-0{,}0137\times 25} = 0{,}290$, à comparer au $0{,}289$
+    reporté. Les trois colonnes se contrôlent de la même façon.
+
+  \item Les auteurs supposent $x+\delta = 0,05$ dans le régresseur
+    $\ln(n+x+\delta)$. Le tableau du transparent précédent retient en revanche
+    la calibration adoptée tout au long du cours, $n+x+\delta = 0,06$, pour que
+    la comparaison avec les $4\,\%$ du modèle sans capital humain soit faite à
+    calibration constante.
+
+  \item L'accord n'est pas parfait, et il ne faut pas le survendre~: la vitesse
+    estimée reste un peu inférieure à la vitesse théorique dans les trois
+    échantillons. Mais l'écart passe d'un facteur trois à quelques dixièmes de
+    point, ce qui est d'une autre nature.
+
+  \end{list}
+
+\end{notes}
+
+
+%=============================================================================
+\section{Synthèse}
+%=============================================================================
+
+\begin{frame}
+  \frametitle{Ce qu'il faut retenir}
+
+  \begin{itemize}
+
+  \item Le capital humain est un second facteur \textbf{accumulable}~: il s'épargne, s'investit et se déprécie comme le capital physique. Le modèle en devient un système de deux équations différentielles.\newline
+
+  \item L'état stationnaire reste unique et globalement stable, mais la transition n'est plus nécessairement monotone~: une économie peut \textbf{diverger temporairement} avant de rejoindre sa cible.\newline
+
+  \item La vitesse de convergence devient $\beta = (1-\alpha-\lambda)(n+x+\delta)$. Élargir la notion de capital réduit $1-\alpha-\lambda$, donc ralentit la convergence théorique.\newline
+
+  \item C'est exactement ce qu'il fallait~: les élasticités déduites de la table V donnent une vitesse théorique de $1{,}7$ à $2{,}5\,\%$, contre $1{,}4$ à $2{,}0\,\%$ estimés. Le désaccord quantitatif du chapitre 2 se referme.\newline
+
+  \item[\dbend] Le progrès technique reste exogène. Le modèle explique désormais la transition, pas la croissance de long terme~: celle-ci est toujours tombée du ciel.
+
+  \end{itemize}
 
 \end{frame}
 
