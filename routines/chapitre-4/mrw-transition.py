@@ -45,9 +45,15 @@ def dotVariables(X, t, alpha, lambd, sK, sH, n, x, delta):
     dX[1] = sH*y - (n+x+delta)*np.exp(X[1])         # variation de ̂h
     return dX
 
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import odeint
+
+# Le script est appelé depuis la racine du dépôt par le Makefile ; la
+# destination est donc résolue par rapport à l'emplacement du fichier.
+DESTINATION = Path(__file__).resolve().parents[2] / 'pgf' / 'mrw-transition.pgf'
 
 # Discrétisation du temps
 t = np.linspace(0, 70, 1000)
@@ -77,5 +83,4 @@ s = t[t<=50]
 plt.plot(s, yhat[0:s.size], 'b-')
 plt.plot([0, s[s.size-1]], [ystar, ystar], 'r--')
 
-#import tikzplotlib
-plt.savefig("../../pgf/mrw-transition.pgf")
+plt.savefig(DESTINATION)

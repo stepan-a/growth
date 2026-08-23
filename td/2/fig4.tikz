@@ -1,20 +1,8 @@
-% This file was created by matlab2tikz v0.3.1.
-% Copyright (c) 2008--2013, Nico Schlömer <nico.schloemer@gmail.com>
-% All rights reserved.
-% 
-% The latest updates can be retrieved from
-%   http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz
-% where you can also make suggestions and rate matlab2tikz.
-% 
-% 
-% 
+% Figure engendrée par td/2/py/fig4.py — ne pas éditer à la main.
 \begin{tikzpicture}
-
 \begin{axis}[%
 width=\figurewidth,
 height=\figureheight,
-clip=false,
-clip=false,
 clip=false,
 scale only axis,
 xmin=0, xmax=5,
@@ -100,7 +88,7 @@ table{
 3.48484848484848 0.932638181662997
 3.53535353535354 0.933542207730171
 3.58585858585859 0.934422299763813
-3.63636363636364 0.93527939544874
+3.63636363636364 0.935279395448741
 3.68686868686869 0.936114384138726
 3.73737373737374 0.936928109929527
 3.78787878787879 0.937721374500497
@@ -118,7 +106,7 @@ table{
 4.39393939393939 0.945888597247768
 4.44444444444444 0.946473577301129
 4.49494949494949 0.947046047758187
-4.54545454545455 0.947606405542532
+4.54545454545454 0.947606405542532
 4.5959595959596 0.948155030965508
 4.64646464646465 0.94869228858607
 4.6969696969697 0.949218528017791
@@ -168,6 +156,5 @@ at (axis cs:0.606060606060606, -0.1, 0) {$T$};
 at (axis cs:0, -0.1, 0) {$0$};
 \node[right, inner sep=0mm, text=black]
 at (axis cs:5, 0, 0) {$t$};
-
 \end{axis}
 \end{tikzpicture}%

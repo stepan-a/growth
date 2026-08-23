@@ -1,0 +1,7 @@
+# Dépendances Python de la chaîne de construction (données et figures).
+# Installées dans .venv par la cible `$(PY)` du Makefile racine.
+pandas
+numpy
+scipy
+matplotlib
+openpyxl

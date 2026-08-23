@@ -13,9 +13,6 @@ data/*.dat
 data/*.xlsx
 data/*.xls
 data/*.csv
-data/*.mat
-
-img/*.eps
 
 ds/*.pdf
 ds/*.tikz
@@ -26,3 +23,6 @@ ds/*.out
 td/*/*.pdf
 
 tikz/mrw-transition.tex
+
+.venv/
+__pycache__/

@@ -1,19 +1,8 @@
-% This file was created by matlab2tikz v0.3.1.
-% Copyright (c) 2008--2013, Nico Schlömer <nico.schloemer@gmail.com>
-% All rights reserved.
-% 
-% The latest updates can be retrieved from
-%   http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz
-% where you can also make suggestions and rate matlab2tikz.
-% 
-% 
-% 
+% Figure engendrée par td/2/py/fig3.py — ne pas éditer à la main.
 \begin{tikzpicture}
-
 \begin{axis}[%
 width=\figurewidth,
 height=\figureheight,
-clip=false,
 clip=false,
 scale only axis,
 xmin=0, xmax=5,
@@ -117,7 +106,7 @@ table{
 4.39393939393939 1.33337581610137
 4.44444444444444 1.32919298780791
 4.49494949494949 1.32506264098337
-4.54545454545455 1.32098411714875
+4.54545454545454 1.32098411714875
 4.5959595959596 1.31695676608693
 4.64646464646465 1.31297994573896
 4.6969696969697 1.30905302210175
@@ -154,6 +143,5 @@ at (axis cs:-1, 1.2, 0) {$c^{\star}_{\mathrm{or}}$};
 at (axis cs:5, 0, 0) {$t$};
 \node[inner sep=0mm, text=black]
 at (axis cs:0, 0.5, 0) {$\bullet$};
-
 \end{axis}
 \end{tikzpicture}%
