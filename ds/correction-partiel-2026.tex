@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper,notitlepage]{article}
+\usepackage{amsmath,amssymb,amsbsy}
+\usepackage{float}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{palatino}
+\usepackage{manfnt}
+\usepackage{hyperref}
+\usepackage{nicefrac}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+\usepackage[active]{srcltx}
+\usepackage{scrtime}
+
+\newcommand{\exercice}[1]{\textsc{\textbf{Exercice}} #1}
+\newcommand{\question}[1]{\textbf{(#1)}}
+\setlength{\parindent}{0cm}
+
+\begin{document}
+
+\title{\textsc{Croissance\\ \small{Éléments de correction}}}
+\date{Mercredi 16 décembre 2026}
+
+\maketitle
+\thispagestyle{empty}
+
+\textbf{\textsc{Exercice I.}}\newline
+
+\textbf{(1)} Le paramètre $\alpha$ est l'élasticité de la production
+par rapport au stock de capital physique~:
+\[
+\frac{\partial Y}{\partial K}\frac{K}{Y}
+= \alpha K^{\alpha-1}(AL)^{1-\alpha}\frac{K}{K^{\alpha}(AL)^{1-\alpha}}
+= \alpha.
+\]
+Si le stock de capital augmente de 1\%, la production augmente de
+$\alpha$\%. Comme $\alpha<1$, la productivité marginale du capital est
+décroissante. Sous l'hypothèse de concurrence parfaite, le capital est
+rémunéré à sa productivité marginale et $\alpha$ est aussi la part du
+revenu du capital dans le revenu total ($rK/Y=\alpha$), le
+complémentaire $1-\alpha$ étant la part du revenu du travail.
+
+\textbf{(2)} En différenciant le logarithme de
+$\hat k = \nicefrac{K}{AL}$ par rapport au temps~:
+\[
+\frac{\dot{\hat k}}{\hat k}
+= \frac{\dot K}{K} - \frac{\dot A}{A} - \frac{\dot L}{L}
+= \frac{sY-\delta K}{K} - x - n
+= s\frac{\hat y}{\hat k} - (n+x+\delta).
+\]
+En multipliant par $\hat k$ et en notant que
+$\hat y = \nicefrac{K^{\alpha}(AL)^{1-\alpha}}{AL} = \hat k^{\alpha}$
+(rendements d'échelle constants), on obtient~:
+\[
+\dot{\hat k} = s\hat k^{\alpha} - (n+x+\delta)\hat k.
+\]
+La variation du capital par tête efficace est la différence entre
+l'investissement par tête efficace, $s\hat k^{\alpha}$, et
+l'investissement nécessaire pour maintenir $\hat k$ constant,
+$(n+x+\delta)\hat k$~: il faut remplacer le capital usé ($\delta$),
+équiper les nouveaux travailleurs ($n$) et suivre la croissance de
+l'efficacité du travail ($x$). Le capital par tête efficace augmente si
+et seulement si l'investissement dépasse cette dépréciation effective.
+
+\textbf{(3)} Le taux de croissance du capital par tête efficace est~:
+\[
+g_{\hat k} = \frac{\dot{\hat k}}{\hat k} = s\hat k^{\alpha-1} - (n+x+\delta).
+\]
+On représente (figure~\ref{fig:solow}) la courbe $s\hat k^{\alpha-1}$ et
+la droite horizontale $n+x+\delta$~; le taux de croissance est l'écart
+vertical entre les deux. Comme $\alpha<1$, la courbe
+$s\hat k^{\alpha-1}$ est strictement décroissante, tend vers $+\infty$
+quand $\hat k\rightarrow 0$ et vers $0$ quand
+$\hat k\rightarrow\infty$. Elle coupe donc la droite une et une seule
+fois, en $\hat k^{\star}$. À gauche de $\hat k^{\star}$, le taux de
+croissance est positif et $\hat k$ augmente~; à droite, il est négatif
+et $\hat k$ diminue. L'état stationnaire non trivial est globalement
+stable~: quelle que soit la condition initiale $\hat k(0)>0$,
+l'économie converge vers $\hat k^{\star}$. C'est la conséquence des
+rendements marginaux décroissants du capital.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11cm, height=6.5cm,
+  axis lines=left,
+  xlabel={$\hat k$}, ylabel={},
+  xmin=0, xmax=16, ymin=0, ymax=0.3,
+  xtick={6.086}, xticklabels={$\hat k^{\star}$},
+  ytick={0.06}, yticklabels={$n+x+\delta$},
+  samples=200, clip=true,
+]
+  \addplot[very thick,blue,domain=0.4:16]{0.2*x^(-2/3)};
+  \node[blue,anchor=west] at (axis cs:1.6,0.2) {$s\hat k^{\alpha-1}$};
+  \addplot[very thick,red,domain=0:16]{0.06};
+  \draw[dotted] (axis cs:6.086,0) -- (axis cs:6.086,0.06);
+  \draw[->,thick] (axis cs:2.5,0.025) -- (axis cs:4.5,0.025);
+  \draw[<-,thick] (axis cs:7.7,0.025) -- (axis cs:9.7,0.025);
+\end{axis}
+\end{tikzpicture}
+\caption{Taux de croissance du capital par tête efficace~: écart entre
+  $s\hat k^{\alpha-1}$ et $n+x+\delta$.}
+\label{fig:solow}
+\end{figure}
+
+\textbf{(4)} À l'état stationnaire non trivial, $\dot{\hat k}=0$ et
+$\hat k^{\star}>0$, d'où
+$s\left.\hat k^{\star}\right.^{\alpha-1} = n+x+\delta$, soit~:
+\[
+\hat k^{\star} = \left(\frac{s}{n+x+\delta}\right)^{\frac{1}{1-\alpha}}
+\quad\text{et}\quad
+\hat y^{\star} = \left.\hat k^{\star}\right.^{\alpha}
+= \left(\frac{s}{n+x+\delta}\right)^{\frac{\alpha}{1-\alpha}}.
+\]
+À long terme, $\hat y$ est constant. Comme $y(t) = A(t)\hat y(t)$, le
+taux de croissance de la production par tête est
+$g_y = x + g_{\hat y} = x$~: la croissance de long terme de la
+production par tête est égale au taux de croissance de l'efficacité du
+travail, qui est exogène. Elle ne dépend ni du taux d'épargne ni de
+$n$ ou de $\delta$, qui n'affectent que le \emph{niveau} du sentier de
+croissance équilibrée.\newline
+
+\textbf{\textsc{Exercice II.}}\newline
+
+\textbf{(1)} La variation de chaque stock par tête efficace dépend non
+seulement de son propre niveau, mais aussi du niveau de l'autre
+stock~: l'investissement dans chaque type de capital est une fraction
+de la production, et la production dépend à la fois de $\hat k$ et de
+$\hat h$. On ne peut pas étudier l'accumulation de l'un
+indépendamment de l'autre (effets croisés).
+
+\textbf{(2)} À l'état stationnaire non trivial,
+$\dot{\hat k}=\dot{\hat h}=0$ avec $\hat k^{\star},\hat h^{\star}>0$~:
+\[
+\begin{cases}
+s_K\left.\hat k^{\star}\right.^{\alpha}\left.\hat h^{\star}\right.^{\lambda} = (n+x+\delta_K)\hat k^{\star}\\[2pt]
+s_H\left.\hat k^{\star}\right.^{\alpha}\left.\hat h^{\star}\right.^{\lambda} = (n+x+\delta_H)\hat h^{\star}
+\end{cases}
+\]
+En divisant la première équation par la seconde, le terme
+$\left.\hat k^{\star}\right.^{\alpha}\left.\hat h^{\star}\right.^{\lambda}$
+se simplifie~:
+\[
+\frac{s_K}{s_H} = \frac{n+x+\delta_K}{n+x+\delta_H}\,\frac{\hat k^{\star}}{\hat h^{\star}}
+\quad\Longleftrightarrow\quad
+\frac{\hat k^{\star}}{\hat h^{\star}}
+= \frac{\nicefrac{s_K}{(n+x+\delta_K)}}{\nicefrac{s_H}{(n+x+\delta_H)}}
+= \frac{a_K}{a_H}.
+\]
+La composition du capital de long terme reflète la composition de
+l'épargne~: une économie qui épargne relativement plus en capital
+physique a, à long terme, relativement plus de capital physique. Elle
+dépend aussi des taux de dépréciation~: un capital qui s'use plus vite
+exige plus d'investissement pour être maintenu, et, à épargne donnée,
+son stock de long terme est relativement plus faible. Si
+$\delta_K=\delta_H$, on retrouve le résultat du cours
+$\nicefrac{\hat k^{\star}}{\hat h^{\star}}=\nicefrac{s_K}{s_H}$.
+
+\textbf{(3)} Comme $\hat y^{\star} =
+\left.\hat k^{\star}\right.^{\alpha}\left.\hat h^{\star}\right.^{\lambda}$,
+la première équation stationnaire s'écrit
+$s_K\hat y^{\star} = (n+x+\delta_K)\hat k^{\star}$, soit
+$\hat k^{\star} = a_K\hat y^{\star}$. De même, la seconde donne
+$\hat h^{\star} = a_H\hat y^{\star}$. À l'état stationnaire, chaque
+stock est proportionnel à la production. En reportant dans la
+fonction de production~:
+\[
+\hat y^{\star}
+= \left(a_K\hat y^{\star}\right)^{\alpha}\left(a_H\hat y^{\star}\right)^{\lambda}
+= a_K^{\alpha}a_H^{\lambda}\left.\hat y^{\star}\right.^{\alpha+\lambda}
+\quad\Longleftrightarrow\quad
+\left.\hat y^{\star}\right.^{1-\alpha-\lambda} = a_K^{\alpha}a_H^{\lambda},
+\]
+d'où, puisque $1-\alpha-\lambda>0$~:
+\[
+\hat y^{\star} = a_K^{\frac{\alpha}{1-\alpha-\lambda}}\,a_H^{\frac{\lambda}{1-\alpha-\lambda}}.
+\]
+On en déduit aussi
+$\hat k^{\star} = a_K^{\frac{1-\lambda}{1-\alpha-\lambda}}a_H^{\frac{\lambda}{1-\alpha-\lambda}}$
+et
+$\hat h^{\star} = a_K^{\frac{\alpha}{1-\alpha-\lambda}}a_H^{\frac{1-\alpha}{1-\alpha-\lambda}}$.
+Lorsque $\lambda=0$, le capital humain ne joue plus de rôle dans la
+production et
+$\hat y^{\star} = a_K^{\frac{\alpha}{1-\alpha}}
+= \left(\nicefrac{s_K}{(n+x+\delta_K)}\right)^{\frac{\alpha}{1-\alpha}}$~:
+on retrouve l'état stationnaire du modèle de Solow de l'exercice I.
+
+\textbf{(4)} En passant au logarithme~:
+\[
+\log\hat y^{\star}
+= \frac{\alpha}{1-\alpha-\lambda}\bigl(\log s_K - \log(n+x+\delta_K)\bigr)
++ \frac{\lambda}{1-\alpha-\lambda}\log a_H,
+\]
+d'où l'élasticité~:
+\[
+\frac{\partial\log\hat y^{\star}}{\partial\log s_K} = \frac{\alpha}{1-\alpha-\lambda}.
+\]
+Avec $\alpha=\lambda=\nicefrac13$, elle vaut
+$\nicefrac{(1/3)}{(1/3)}=1$~: une hausse de 1\% du taux d'épargne en
+capital physique accroît la production par tête efficace de long terme
+de 1\%. Dans le modèle de l'exercice I, l'élasticité vaut
+$\nicefrac{\alpha}{(1-\alpha)}=\nicefrac{(1/3)}{(2/3)}=\nicefrac12$. Plus
+généralement, $1-\alpha-\lambda<1-\alpha$ implique
+$\frac{\alpha}{1-\alpha-\lambda}>\frac{\alpha}{1-\alpha}$~: le capital
+humain amplifie l'effet de l'épargne. Une hausse de $s_K$ accroît le
+capital physique, donc la production, donc l'investissement en capital
+humain, qui accroît à son tour la production~; cet effet de second tour
+est absent du modèle à un seul facteur accumulable. Les rendements
+décroissants portent maintenant sur les deux capitaux ensemble
+($\alpha+\lambda$) et non plus sur le seul capital physique
+($\alpha$)~: ils jouent moins fort.
+
+\textbf{(5)} Les deux économies ont les mêmes taux de croissance et de
+dépréciation~; doubler $s_K$ et $s_H$ double donc $a_K$ et $a_H$. Le
+rapport des productions par tête efficace de long terme est~:
+\[
+\frac{\hat y^{\star}_2}{\hat y^{\star}_1}
+= 2^{\frac{\alpha}{1-\alpha-\lambda}}\,2^{\frac{\lambda}{1-\alpha-\lambda}}
+= 2^{\frac{\alpha+\lambda}{1-\alpha-\lambda}}
+= 2^{\frac{2/3}{1/3}} = 2^2 = 4.
+\]
+Comme les deux économies ont la même efficacité du travail $A(t)$ et
+que $y = A\hat y$, c'est aussi le rapport de leurs productions par
+tête. Dans le modèle de l'exercice I, doubler le taux d'épargne donne
+un rapport $2^{\frac{\alpha}{1-\alpha}} = 2^{\nicefrac12} = \sqrt2
+\simeq 1{,}41$. Le modèle de Solow standard peine à rendre compte des
+écarts de revenu par tête observés entre les pays (de l'ordre de un à
+plusieurs dizaines), sauf à supposer des écarts de taux d'épargne
+irréalistes. Le capital humain permet d'expliquer une part beaucoup
+plus grande de cette hétérogénéité avec des écarts d'épargne
+raisonnables~: c'est l'argument de Mankiw, Romer et Weil (1992).
+
+En revanche, le capital humain ne modifie pas le taux de croissance de
+long terme~: à l'état stationnaire, $\hat y$ est constant et la
+production par tête croît au taux $x$, comme dans l'exercice I. Le
+capital humain, comme le capital physique, est soumis à des rendements
+décroissants (puisque $\alpha+\lambda<1$)~: il affecte le \emph{niveau}
+du sentier de croissance équilibrée, pas sa pente. Il n'y a pas de
+croissance endogène dans ce modèle.
+
+\end{document}

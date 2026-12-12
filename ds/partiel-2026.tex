@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper,notitlepage, twocolumn]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsbsy}
+\usepackage{float}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{enumerate}
+\usepackage{nicefrac}
+
+\usepackage{palatino}
+
+ \usepackage[active]{srcltx}
+\usepackage{scrtime}
+
+\newcounter{qnumber}
+\setcounter{qnumber}{0}
+
+
+\newcommand{\question}{\textbf{(\addtocounter{qnumber}{1}\theqnumber)}\,}
+\setlength{\parindent}{0cm}
+
+
+\begin{document}
+
+\title{\textsc{Croissance}}
+\date{Mercredi 16 décembre 2026 (durée~: une heure)}
+
+\maketitle
+
+\thispagestyle{empty}
+
+\begin{quote}
+  \textit{Les réponses non commentées ou insuffisamment détaillées ne seront pas considérées. Prenez le temps de faire des phrases.}
+\end{quote}
+
+\bigskip
+
+\textbf{\textsc{Exercice I.}} Soient $K(t)$ le stock de capital physique
+d'une économie à l'instant $t$, $L(t)$ la population qui croît au taux
+constant $n>0$, $\alpha\in]0,1[$ un paramètre, $s\in]0,1[$ le taux
+d'épargne et $\delta\in]0,1[$ le taux de dépréciation du capital
+physique. La dynamique du stock de capital physique est décrite par
+l'équation suivante~:
+\[
+\dot K(t) = sY(t)-\delta K(t)
+\]
+et la technologie de production est~:
+\[
+Y(t) = K(t)^\alpha \bigl(A(t)L(t)\bigr)^{1-\alpha}
+\]
+où $A(t)$, l'efficacité du travail, croît au taux constant $x>0$. On
+note $\hat k(t) = \nicefrac{K(t)}{A(t)L(t)}$ le stock de capital
+physique par tête efficace et $\hat y(t) = \nicefrac{Y(t)}{A(t)L(t)}$
+la production par tête efficace.\newline
+
+\question Donner une interprétation au paramètre $\alpha$.
+\question Montrer que~:
+\[
+\dot{\hat k}(t) = s\hat k(t)^{\alpha}-(n+x+\delta)\hat k(t)
+\]
+et interpréter cette équation. \question Représenter graphiquement le
+taux de croissance du capital physique par tête efficace (en prenant
+soin de justifier la construction du graphique). \question Calculer
+l'état stationnaire non trivial du capital par tête efficace,
+$\hat k^{\star}$, et de la production par tête efficace,
+$\hat y^{\star}$. À quel taux la production par tête,
+$y(t)=\nicefrac{Y(t)}{L(t)}$, croît-elle à long terme~?\newline
+
+\setcounter{qnumber}{0}
+
+\textbf{\textsc{Exercice II.}} On ajoute au modèle de l'exercice I un
+second facteur accumulable, le capital humain $H(t)$. La technologie
+de production devient~:
+\[
+Y(t) = K(t)^{\alpha}H(t)^{\lambda}\bigl(A(t)L(t)\bigr)^{1-\alpha-\lambda}
+\]
+où les paramètres $\alpha$ et $\lambda$ sont strictement positifs et
+vérifient $\alpha+\lambda<1$. Les lois d'évolution des deux stocks
+sont~:
+\[
+\begin{aligned}
+\dot K(t) &= s_K Y(t) - \delta_K K(t)\\
+\dot H(t) &= s_H Y(t) - \delta_H H(t)
+\end{aligned}
+\]
+où $s_K$ et $s_H$ sont les taux d'épargne en capital physique et en
+capital humain ($s_K+s_H<1$), et où $\delta_K$ et $\delta_H$ sont les
+taux de dépréciation, \emph{qui peuvent différer}, du capital physique
+et du capital humain. On admettra que les stocks par tête efficace,
+$\hat k=\nicefrac{K}{AL}$ et $\hat h=\nicefrac{H}{AL}$, vérifient~:
+\[
+\begin{cases}
+\dot{\hat k} = s_K\hat y - (n+x+\delta_K)\hat k\\[2pt]
+\dot{\hat h} = s_H\hat y - (n+x+\delta_H)\hat h
+\end{cases}
+\]
+où la production par tête efficace est
+$\hat y=\hat k^{\alpha}\hat h^{\lambda}$. On pose enfin~:
+\[
+a_K = \frac{s_K}{n+x+\delta_K}
+\quad\text{et}\quad
+a_H = \frac{s_H}{n+x+\delta_H}
+\]
+
+\question Pourquoi dit-on que les dynamiques des deux stocks sont
+\emph{jointes}~? \question Montrer qu'à l'état stationnaire non trivial
+$(\hat k^{\star},\hat h^{\star})$~:
+\[
+\frac{\hat k^{\star}}{\hat h^{\star}} = \frac{a_K}{a_H}
+\]
+Interpréter, en particulier le rôle des taux de dépréciation.
+\question Montrer que $\hat k^{\star} = a_K\,\hat y^{\star}$ et
+$\hat h^{\star} = a_H\,\hat y^{\star}$, puis en déduire que~:
+\[
+\hat y^{\star} = a_K^{\frac{\alpha}{1-\alpha-\lambda}}\,a_H^{\frac{\lambda}{1-\alpha-\lambda}}
+\]
+Que retrouve-t-on lorsque $\lambda=0$~? \question Déterminer
+l'élasticité de $\hat y^{\star}$ par rapport au taux d'épargne en
+capital physique $s_K$. Calculer sa valeur lorsque
+$\alpha=\lambda=\nicefrac{1}{3}$ et la comparer à celle obtenue dans le
+modèle de l'exercice I. Commenter. \question Deux économies ont les
+mêmes paramètres ($\alpha$, $\lambda$, $n$, $x$, $\delta_K$,
+$\delta_H$) et la même efficacité du travail $A(t)$, mais la seconde
+épargne deux fois plus que la première dans \emph{chacun} des deux
+capitaux. Avec $\alpha=\lambda=\nicefrac{1}{3}$, calculer le rapport de
+leurs productions par tête à long terme. Que vaudrait ce rapport dans
+le modèle de l'exercice I si la seconde économie épargnait deux fois
+plus en capital physique~? Le capital humain modifie-t-il le taux de
+croissance de long terme de la production par tête~? Commenter.
+
+\end{document}
