@@ -8,12 +8,16 @@ PY = .venv/bin/python3
 VENV = .venv/.stamp
 
 # Destination de publication : une cible SSH depuis un poste de travail, un
-# simple chemin depuis l'intégration continue, dont le runner tourne sur puck.
+# simple chemin depuis ithaca-ci.sh, que le hook post-receive lance sur puck.
 WWW ?= puck:/puck/www/le-mans.adjemian.eu/croissance
+
+# Sujets commités avant l'épreuve : construits, mais pas mis en ligne. Vider
+# cette liste une fois l'épreuve passée.
+DS_EMBARGO = ds/partiel-2026.pdf ds/correction-partiel-2026.pdf
 
 # Annales publiées, déduites des sources pour n'en oublier aucune — et pour
 # écarter ds/graphique-rattrapage-2017.pdf, qui est une figure, pas un sujet.
-DS_PDF = $(patsubst %.tex,%.pdf,$(wildcard ds/*.tex))
+DS_PDF = $(filter-out $(DS_EMBARGO),$(patsubst %.tex,%.pdf,$(wildcard ds/*.tex)))
 
 .PHONY: all push publish venv data tikz pgf cours td-build ds-build \
         clean-all data-clean td-clean ds-clean cours-clean
@@ -142,8 +146,8 @@ clean-all: td-clean ds-clean cours-clean data-clean
 
 push: all publish
 
-# Séparée de « push » afin que l'intégration continue puisse publier les PDF
-# rapportés par le job de construction sans les reconstruire.
+# Sans prérequis, afin que ithaca-ci.sh puisse publier après « make all » sans
+# rien reconstruire.
 publish:
 	rsync -v cours/introduction.pdf $(WWW)/cours/introduction.pdf
 	rsync -v cours/solow.pdf $(WWW)/cours/chapitre-1-solow.pdf

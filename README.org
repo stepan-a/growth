@@ -1,4 +1,4 @@
-[[https://git.ithaca.fr/stepan/growth/badges/master/pipeline.svg]]
+#+html:<img src="https://img.shields.io/endpoint?url=https://stephane-adjemian.fr/ci-status/growth.git.json" alt="CI status">
 #+html:<div align="center">
 * Cours de Croissance Économique
    (Le Mans, L2)
