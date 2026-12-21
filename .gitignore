@@ -26,3 +26,5 @@ tikz/mrw-transition.tex
 
 .venv/
 __pycache__/
+
+auto/
