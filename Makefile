@@ -13,7 +13,7 @@ WWW ?= puck:/puck/www/le-mans.adjemian.eu/croissance
 
 # Sujets commités avant l'épreuve : construits, mais pas mis en ligne. Vider
 # cette liste une fois l'épreuve passée.
-DS_EMBARGO = ds/partiel-2026.pdf ds/correction-partiel-2026.pdf
+DS_EMBARGO =
 
 # Annales publiées, déduites des sources pour n'en oublier aucune — et pour
 # écarter ds/graphique-rattrapage-2017.pdf, qui est une figure, pas un sujet.
